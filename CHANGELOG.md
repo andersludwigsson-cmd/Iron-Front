@@ -57,3 +57,6 @@
 - Recovered native ESM baseline and tactical validation.
 
 See PROJECT_STATE.md for verification and limitations.
+
+## 2.4.98
+- Persist match geometry diagnostics across exit and reload.

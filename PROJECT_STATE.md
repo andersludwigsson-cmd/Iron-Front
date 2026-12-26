@@ -69,3 +69,6 @@ Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running
 
 ## 2.4.97
 2.4.96 screenshot still shows bottom gap. Add match geometry capture on exit button before game hides; lobby diagnostic includes lastMatch with computed styles and rectangles. No layout changes pending measurement.
+
+## 2.4.98
+2.4.97 device report: inner/visual viewport 912, lobby 844, lastMatch null. Capture visible match periodically and before exit pointerdown; persist snapshot in sessionStorage across reloads. No CSS changes. Device verification pending.
