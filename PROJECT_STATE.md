@@ -36,3 +36,6 @@ Standalone lobby fills fixed viewport inside safe-area insets, removes redundant
 
 ## 2.4.86
 Removed lobby fullscreen button, status and event handlers in all modes at user request. Standalone safe-area layout retained. CI and device verification pending.
+
+## 2.4.87
+Visible lobby version and cache-bypassing version.json checks on launch/resume and every minute while lobby visible. No reload during matches; offline failures ignored. Existing stale installations must load this build once. Update version.json and embedded version on each release. Device and CI verification pending.

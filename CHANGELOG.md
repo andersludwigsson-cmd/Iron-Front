@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.87
+- Visible version and automatic lobby update checks.
+
 ## 2.4.86
 - Remove fullscreen control from setup in all modes.
 

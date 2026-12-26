@@ -572,6 +572,18 @@ button{-webkit-tap-highlight-color:transparent}
  .lobby-card{flex:1 1 auto;width:100%;max-width:none;height:auto;max-height:none;min-height:0;margin:0}
 }
 </style>
+<script>
+/* Check only while in setup; never interrupt a match. */
+(()=>{const version='2.4.87';if(!/^https?:$/.test(location.protocol))return;
+let checking=false;
+async function check(){const lobby=document.querySelector('.lobby');if(checking||document.hidden||!lobby||!lobby.getClientRects().length)return;checking=true;
+try{const url=new URL('version.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!/^\d+\.\d+\.\d+$/.test(data.version)||data.version===version)return;
+const next=new URL(location.href);if(next.searchParams.get('v')===data.version)return;
+if(!document.hidden&&lobby.getClientRects().length){next.searchParams.set('v',data.version);location.replace(next.href);}
+}catch{}finally{checking=false;}}
+window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',check);setInterval(check,60000);
+})();
+</script>
 </head>
 <body>
 <div class="lobby" id="lobby">
@@ -626,7 +638,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 <div aria-live="polite" class="lobby-error" id="lobbyError"></div>
 <div class="install-promo hidden" id="installPromo"><span>PLAY LIKE AN APP ON IPHONE</span><button aria-haspopup="dialog" id="installInfoButton" type="button">＋ ADD TO HOME SCREEN</button></div>
-<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span></div>
+<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><span>V2.4.87</span></div>
 </div>
 </div>
 
@@ -4698,7 +4710,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.86',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.87',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
