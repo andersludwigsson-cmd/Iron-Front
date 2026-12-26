@@ -27,3 +27,6 @@ Live policies now apply the existing six-second abandoned-investment backoff to 
 
 ## 2.4.84 — GitHub Pages and iOS safe area
 Live deployment entry point: index.html. Commit 22ede9dc583b0d7f8305d037d63cfed9b2514539 adds safe-area CSS for setup and game side margins, updates diagnostic version. Physical iPhone and live deployment not yet verified. This patch was applied directly to bundled HTML; source synchronization is pending. GitHub is now the canonical project record. Historical test results above are carried forward from prior project documentation, not rerun during migration.
+
+## GitHub source migration
+49 native ESM modules recovered directly from published 2.4.84, including safe-area CSS in shell/before.html. Exact text roundtrip verified before commit 6c0fed85b6decf6c48c770c38b19e3434934dec6. Build script, manifest, package.json and baseline tests now present. Node test execution on GitHub not yet verified. Original archive tactical tests, historical baseline and reports remain to import; no gameplay changes.
