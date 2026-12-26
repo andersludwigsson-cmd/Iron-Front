@@ -604,10 +604,16 @@ button{-webkit-tap-highlight-color:transparent}
  .lobby .iron-hero{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
  .lobby{bottom:auto;height:var(--if-lobby-height,100dvh)}
 }
+
+/* Standalone viewport workaround: use the large viewport on the root, not screen.height. */
+html.if-standalone,html.if-standalone body{height:100vh;min-height:0;background:#091820}
+html.if-standalone .lobby{position:absolute;inset:0;height:100%;width:100%;padding:0}
+html.if-standalone .lobby-card{height:100%;min-height:0}
+html.if-standalone .iron-hero{background:#091820;isolation:isolate;backdrop-filter:none;-webkit-backdrop-filter:none}
 </style>
 <script>
 /* Check only while in setup; never interrupt a match. */
-(()=>{const version='2.4.92';if(!/^https?:$/.test(location.protocol))return;
+(()=>{const version='2.4.93';if(!/^https?:$/.test(location.protocol))return;
 let checking=false;
 async function check(){const lobby=document.querySelector('.lobby');if(checking||document.hidden||!lobby||!lobby.getClientRects().length)return;checking=true;
 try{const url=new URL('version.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!/^\d+\.\d+\.\d+$/.test(data.version)||data.version===version)return;
@@ -618,16 +624,12 @@ window.addEventListener('pageshow',check);document.addEventListener('visibilityc
 })();
 </script>
 <script>
-(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.92',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
-function init(){const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify(measure(),null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.92',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
+(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.93',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
+function init(){const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify(measure(),null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.93',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
-<script>
-(()=>{function fit(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const standalone=!!navigator.standalone||matchMedia('(display-mode:standalone)').matches;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)';document.body.append(probe);const top=parseFloat(getComputedStyle(probe).paddingTop)||0;probe.remove();const deficit=screen.height-innerHeight;const compensate=standalone&&screen.height>screen.width&&(!v||Math.abs(v.scale-1)<0.01)&&Math.abs(screen.width-innerWidth)<2&&top>0&&Math.abs(deficit-top)<2;l.style.setProperty('--if-lobby-height',(compensate?screen.height:innerHeight)+'px');}
-document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('pageshow',fit);window.visualViewport?.addEventListener('resize',fit);
-})();
-</script>
+<script>if(navigator.standalone||matchMedia("(display-mode:standalone)").matches)document.documentElement.classList.add("if-standalone");</script>
 </head>
 <body>
 <div class="lobby" id="lobby">
@@ -682,7 +684,7 @@ document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resiz
 </div>
 <div aria-live="polite" class="lobby-error" id="lobbyError"></div>
 <div class="install-promo hidden" id="installPromo"><span>PLAY LIKE AN APP ON IPHONE</span><button aria-haspopup="dialog" id="installInfoButton" type="button">＋ ADD TO HOME SCREEN</button></div>
-<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.92</button></div>
+<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.93</button></div>
 </div>
 </div>
 

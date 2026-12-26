@@ -54,3 +54,6 @@ Add tap-to-copy viewport diagnostics to lobby version label: screen, visual view
 
 ## 2.4.92
 Device 2.4.91 diagnostics: standalone portrait screen 420x912, viewport 420x844, safe top 68 bottom 34. Experimental guarded lobby height compensation only when viewport deficit equals top inset, unzoomed portrait standalone. Actual visibility and hit testing beyond viewport require device verification; revert if clipped. Correct hero-eyebrow selector. No gameplay changes.
+
+## 2.4.93
+Replace experimental screen.height compensation with standalone root 100vh layout and opaque isolated header. Retain black-translucent for this iteration to isolate viewport change and preserve existing installation behavior. Keep viewport diagnostics. WebKit reports 313800 and 301994 are investigation references; workaround effectiveness on device and CI pending.

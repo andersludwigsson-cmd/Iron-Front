@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.93
+- Use standalone root 100vh viewport workaround instead of screen-height compensation.
+
 ## 2.4.92
 - Guarded standalone viewport compensation based on device measurements; correct hero eyebrow selector.
 
