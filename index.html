@@ -554,6 +554,17 @@ button{-webkit-tap-highlight-color:transparent}
 }
 @media (pointer:fine) and (max-width:860px){.desktop-rally:not(.hidden){bottom:44px;left:10px}}
 
+
+/* v2.4.84: keep the setup card inside the iOS standalone safe area. */
+@media (pointer:coarse), (display-mode:standalone){
+ .lobby{height:100dvh;min-height:0;padding:calc(7px + env(safe-area-inset-top, 0px)) calc(7px + env(safe-area-inset-right, 0px)) calc(7px + env(safe-area-inset-bottom, 0px)) calc(7px + env(safe-area-inset-left, 0px));background:#071018}
+ .lobby-card{height:100%;max-height:100%;min-height:0;margin:0}
+ .game{padding-left:env(safe-area-inset-left, 0px);padding-right:env(safe-area-inset-right, 0px)}
+}
+@media (display-mode:standalone){
+ html,body{background:#071018}
+}
+
 </style>
 </head>
 <body>
@@ -4682,7 +4693,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.83',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.84',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
