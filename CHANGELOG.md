@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.91
+- Tap version label to copy viewport diagnostics.
+
 ## 2.4.90
 - Simplify mobile header and reduce bottom spacing.
 

@@ -48,3 +48,6 @@ Mobile safe-area padding moved from outer lobby to header/footer; continuous bac
 
 ## 2.4.90
 Remove mobile hero eyebrow and decorative pseudo-elements, reduce footer padding to safe inset without additive spacing. Physical device verification pending; OS-owned blur and viewport constraints may remain.
+
+## 2.4.91
+Add tap-to-copy viewport diagnostics to lobby version label: screen, visual viewport, safe insets and actual layout rectangles. No speculative layout changes. Device measurements needed before further CSS changes.
