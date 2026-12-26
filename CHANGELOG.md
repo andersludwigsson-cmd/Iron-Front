@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.95
+- Match root uses approved lobby positioning and portrait HUD clearance.
+
 ## 2.4.94
 - Extend standalone viewport correction to match HUD and build panel.
 

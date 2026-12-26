@@ -60,3 +60,6 @@ Replace experimental screen.height compensation with standalone root 100vh layou
 
 ## 2.4.94
 User confirmed 2.4.93 lobby layout perfect on iPhone. Preserve lobby layout; extend standalone root height to match screen, opaque HUD and sidebar, portrait safe-area sizing. Match layout device verification and CI pending.
+
+## 2.4.95
+Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running version not visible in match. Match root now uses same absolute positioning as approved lobby; workarea flex fills remainder. Add 12px HUD clearance in portrait to match approved header approach. Device verification pending; no claim that OS blur is resolved. Lobby unchanged.
