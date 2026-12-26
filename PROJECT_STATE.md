@@ -42,3 +42,6 @@ Visible lobby version and cache-bypassing version.json checks on launch/resume a
 
 ## 2.4.88
 Apply full safe-viewport flex layout to mobile browsers as well as standalone mode; remove lobby card blur, border and decorative corners on mobile. Physical iPhone screenshot of 2.4.87 confirmed version and button removal but not satisfactory layout. New layout and automatic update behavior not yet device verified.
+
+## 2.4.89
+Mobile safe-area padding moved from outer lobby to header/footer; continuous background, decorative grid and redundant top brand strip removed on mobile. iOS system-owned status area may still be composited by OS. Device and CI verification pending.
