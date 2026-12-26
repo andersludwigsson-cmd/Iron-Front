@@ -75,3 +75,6 @@ Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running
 
 ## 2.4.99
 2.4.98 device diagnostics: visual viewport and root 912px, game 844px, HUD 124px, battlefield 498px, operations 222px. Standalone match now uses explicit measured visualViewport.height rather than percentage height, with resize/pageshow updates. Expected battlefield 566px and operations bottom 912px at reported geometry. Lobby and HUD unchanged. Device and CI verification pending.
+
+## 2.4.100
+Device report reused 2.4.98 snapshot in 2.4.99. Version-specific diagnostic storage, capture errors reported, observe game visibility/style changes, record requested viewport height. No layout changes. Diagnostic script syntax checked; device and CI pending.

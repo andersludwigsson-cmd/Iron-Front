@@ -63,3 +63,6 @@ See PROJECT_STATE.md for verification and limitations.
 
 ## 2.4.99
 - Size standalone match to measured visual viewport rather than percentage height.
+
+## 2.4.100
+- Isolate match diagnostics by release and report capture errors.
