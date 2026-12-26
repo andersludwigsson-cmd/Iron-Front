@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.88
+- Edge-to-edge mobile setup within safe area; remove blurred card framing.
+
 ## 2.4.87
 - Visible version and automatic lobby update checks.
 

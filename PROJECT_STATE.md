@@ -39,3 +39,6 @@ Removed lobby fullscreen button, status and event handlers in all modes at user 
 
 ## 2.4.87
 Visible lobby version and cache-bypassing version.json checks on launch/resume and every minute while lobby visible. No reload during matches; offline failures ignored. Existing stale installations must load this build once. Update version.json and embedded version on each release. Device and CI verification pending.
+
+## 2.4.88
+Apply full safe-viewport flex layout to mobile browsers as well as standalone mode; remove lobby card blur, border and decorative corners on mobile. Physical iPhone screenshot of 2.4.87 confirmed version and button removal but not satisfactory layout. New layout and automatic update behavior not yet device verified.
