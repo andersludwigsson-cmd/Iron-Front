@@ -57,3 +57,6 @@ Device 2.4.91 diagnostics: standalone portrait screen 420x912, viewport 420x844,
 
 ## 2.4.93
 Replace experimental screen.height compensation with standalone root 100vh layout and opaque isolated header. Retain black-translucent for this iteration to isolate viewport change and preserve existing installation behavior. Keep viewport diagnostics. WebKit reports 313800 and 301994 are investigation references; workaround effectiveness on device and CI pending.
+
+## 2.4.94
+User confirmed 2.4.93 lobby layout perfect on iPhone. Preserve lobby layout; extend standalone root height to match screen, opaque HUD and sidebar, portrait safe-area sizing. Match layout device verification and CI pending.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.94
+- Extend standalone viewport correction to match HUD and build panel.
+
 ## 2.4.93
 - Use standalone root 100vh viewport workaround instead of screen-height compensation.
 
