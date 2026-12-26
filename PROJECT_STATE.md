@@ -66,3 +66,6 @@ Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running
 
 ## 2.4.96
 2.4.95 screenshot shows sharp HUD but excess bottom space. Explicit portrait standalone flex geometry for battlefield and bottom sidebar; preserve HUD and lobby. Device verification pending; no claim that viewport gap is eliminated.
+
+## 2.4.97
+2.4.96 screenshot still shows bottom gap. Add match geometry capture on exit button before game hides; lobby diagnostic includes lastMatch with computed styles and rectangles. No layout changes pending measurement.

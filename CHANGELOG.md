@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.97
+- Capture match layout diagnostics on exit.
+
 ## 2.4.96
 - Anchor portrait match build panel and flex battlefield.
 
