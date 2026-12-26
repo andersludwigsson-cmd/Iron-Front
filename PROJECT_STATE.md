@@ -51,3 +51,6 @@ Remove mobile hero eyebrow and decorative pseudo-elements, reduce footer padding
 
 ## 2.4.91
 Add tap-to-copy viewport diagnostics to lobby version label: screen, visual viewport, safe insets and actual layout rectangles. No speculative layout changes. Device measurements needed before further CSS changes.
+
+## 2.4.92
+Device 2.4.91 diagnostics: standalone portrait screen 420x912, viewport 420x844, safe top 68 bottom 34. Experimental guarded lobby height compensation only when viewport deficit equals top inset, unzoomed portrait standalone. Actual visibility and hit testing beyond viewport require device verification; revert if clipped. Correct hero-eyebrow selector. No gameplay changes.

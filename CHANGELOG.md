@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.92
+- Guarded standalone viewport compensation based on device measurements; correct hero eyebrow selector.
+
 ## 2.4.91
 - Tap version label to copy viewport diagnostics.
 

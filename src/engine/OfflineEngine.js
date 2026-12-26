@@ -172,7 +172,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.91',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.92',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
