@@ -45,3 +45,6 @@ Apply full safe-viewport flex layout to mobile browsers as well as standalone mo
 
 ## 2.4.89
 Mobile safe-area padding moved from outer lobby to header/footer; continuous background, decorative grid and redundant top brand strip removed on mobile. iOS system-owned status area may still be composited by OS. Device and CI verification pending.
+
+## 2.4.90
+Remove mobile hero eyebrow and decorative pseudo-elements, reduce footer padding to safe inset without additive spacing. Physical device verification pending; OS-owned blur and viewport constraints may remain.

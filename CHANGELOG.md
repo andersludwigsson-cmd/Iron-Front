@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.90
+- Simplify mobile header and reduce bottom spacing.
+
 ## 2.4.89
 - Continuous mobile background through safe areas; remove redundant top strip and decorative grid.
 
