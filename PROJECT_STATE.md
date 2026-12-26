@@ -1,0 +1,29 @@
+# Iron Front 2.4.80 — restored ESM development baseline
+49 native ESM modules reconstructed from original standalone HTML. Dependency-free Node bundler supports the recovered named import/export convention and manifest order. No gameplay changes. Original source formatting, tooling and 483 historical tests are not recoverable exactly from HTML.
+
+## Workflow
+Node 22: `npm run build`, `npm test`. No npm dependencies. Browser smoke: `python tools/browser_smoke.py` (optional Playwright and Chromium). Original baseline remains in original/. Byte parity test intentionally detects any changes to baseline; update release testing explicitly when introducing a new version, retaining original reference.
+
+## Verified
+61/61 Node tests: original hash, exact HTML rebuild, bundle syntax, 49 native module imports, nine seeded 180-second FFA comparisons against original bundled engine (easy/normal/hard across fracture/drylands/twin). Compared elapsed time, credits, entities, match stats and events. Chromium offline desktop and mobile smoke both passed (load, title, test hook, no page errors during startup). Not physical iPhone or Safari validation; not full match balance validation. Historical 483-test suite not restored.
+
+## Next
+Add targeted gameplay regressions and validate tactical stability, economic raids, FFA difficulty and physical iPhone. 2.5.0 not approved.
+
+## Tactical validation extension
+12 additional targeted tests (73 total): single-fighter FFA local raid, main-wave order preservation, safe continuation, allied/eliminated/unseen target exclusion, wounded/micro fighter exclusion, turret coverage, cancellation on home threat/contact loss/deadline, and wave role transfer versus casualties. All passed, including original 61 tests. Fixtures exercise planner contracts, not full combat damage or physical devices. No gameplay changes; version remains 2.4.80. Next: longer seeded FFA balance and actual raid damage validation.
+
+## Long FFA validation — seed 123456, Fracture Basin
+Three symmetric four-CPU matches completed naturally (Easy 472.5 s, Normal 575.9 s, Hard 458.3 s). Raw JSON in reports/. Total harvester damage 79.2 / 1006.39 / 161.7; zero harvester kills in each. Economic raid damage 79 / 286 / 162. Hard total building damage 38120 versus Normal 37257. One seed per difficulty, not evidence of human-vs-CPU difficulty ordering. Headless tick p95 6.29 / 11.41 / 15.54 ms; maxima 84.39 / 162.96 / 235.01 ms; not physical-device performance. No gameplay changes. Next: replicate with other seeds and inspect raid opportunity rejection before changing policy. 2.5.0 remains unapproved.
+
+## 2.4.81 candidate
+Hard-only local flank interception now allows a healthy slow fighter to shoot a visible worker already within firing range, without requiring positive pursuit speed. Existing safety, cooldown, alliance and main-wave constraints remain. Three targeted tests added (15/15 tactical tests passed). Build and module checks passed; long match validation and physical iPhone remain pending. Historical reports refer to 2.4.80. Original archive retained as baseline. Full parity tests remain historical comparisons and are not an acceptance criterion for changed Hard behavior.
+
+## 2.4.82 — Lobby fullscreen
+Added FULLSCREEN / EXIT FULLSCREEN immediately above DEPLOY FORCES. Uses standard or WebKit Fullscreen API, updates on fullscreen change, preserves match settings and reports unsupported/blocked browsers. No simulation changes except diagnostic version. 67 targeted Node tests passed; nine long historical parity tests not rerun. Chromium desktop and mobile emulation passed enter/exit, settings preservation and unsupported API checks via tools/fullscreen_smoke.py using set_content (file navigation blocked by environment). Physical iPhone Safari not verified.
+
+## 2.4.83 — investment retry backoff
+Live policies now apply the existing six-second abandoned-investment backoff to unit investments as well as buildings, preventing immediate reselection after superseded/ineligible cancellation. Historical explicit revisions unchanged. Two regression tests added; 78/78 tests passed including nine seeded 180-second historical parity scenarios. Full-match impact, difficulty ordering, raid effectiveness and physical iPhone remain unverified. No tactical or raid changes. 2.5.0 not approved.
+
+## 2.4.84 — GitHub Pages and iOS safe area
+Live deployment entry point: index.html. Commit 22ede9dc583b0d7f8305d037d63cfed9b2514539 adds safe-area CSS for setup and game side margins, updates diagnostic version. Physical iPhone and live deployment not yet verified. This patch was applied directly to bundled HTML; source synchronization is pending. GitHub is now the canonical project record. Historical test results above are carried forward from prior project documentation, not rerun during migration.
