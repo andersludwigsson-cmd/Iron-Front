@@ -6,4 +6,4 @@ Standalone browser RTS for mobile and desktop.
 
 Current uploaded version: 2.4.84. GitHub Pages serves index.html from main. See PROJECT_STATE.md, AGENTS.md, ROADMAP.md and CHANGELOG.md.
 
-Native ESM source, tests and build tools are pending migration. Do not overwrite the published HTML with an older source build.
+Native ESM source and build tools are present. Run `npm run build` and `npm test` with Node.js 22. Historical tactical tests and reports remain to import. Do not overwrite published HTML with an older build.
