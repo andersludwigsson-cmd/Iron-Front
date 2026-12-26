@@ -1,0 +1,20 @@
+# Changelog
+
+## 2.4.84
+- iOS standalone setup safe-area correction; game side margins.
+- GitHub Pages entry point updated; physical device verification pending.
+
+## 2.4.83
+- Six-second retry backoff for abandoned unit investments (historical project record).
+- First uploaded GitHub Pages build.
+
+## 2.4.82
+- Fullscreen toggle in setup.
+
+## 2.4.81
+- Hard local flank interception of workers already in range.
+
+## 2.4.80
+- Recovered native ESM baseline and tactical validation.
+
+See PROJECT_STATE.md for verification and limitations.
