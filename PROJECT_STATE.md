@@ -33,3 +33,6 @@ Live deployment entry point: index.html. Commit 22ede9dc583b0d7f8305d037d63cfed9
 
 ## 2.4.85
 Standalone lobby fills fixed viewport inside safe-area insets, removes redundant fullscreen control and status message in installed mode. Source and published HTML updated together. Physical iPhone and CI verification pending. No AI changes.
+
+## 2.4.86
+Removed lobby fullscreen button, status and event handlers in all modes at user request. Standalone safe-area layout retained. CI and device verification pending.

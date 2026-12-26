@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.86
+- Remove fullscreen control from setup in all modes.
+
 ## 2.4.85
 - Maximize standalone setup viewport and hide redundant fullscreen control.
 

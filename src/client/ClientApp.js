@@ -22,31 +22,6 @@ function showInstallGuide(show){
   if(show) $('installCloseButton').focus();
   else $('installInfoButton').focus();
 }
-// Lobby fullscreen: keep the current match configuration intact.
-const fullscreenButton=$('fullscreenButton'), fullscreenStatus=$('fullscreenStatus');
-const fullscreenRoot=document.documentElement;
-const fullscreenActive=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
-function syncFullscreen(){
-  const active=fullscreenActive();
-  $('fullscreenLabel').textContent=active?'EXIT FULLSCREEN':'FULLSCREEN';
-  fullscreenButton.setAttribute('aria-pressed',String(active));
-}
-function fullscreenMessage(message){fullscreenStatus.textContent=message;fullscreenStatus.hidden=!message;}
-fullscreenButton.addEventListener('click',async()=>{
-  fullscreenMessage('');
-  try{
-    const active=fullscreenActive();
-    const target=active?document:fullscreenRoot;
-    const action=active?(document.exitFullscreen||document.webkitExitFullscreen):(fullscreenRoot.requestFullscreen||fullscreenRoot.webkitRequestFullscreen);
-    if(!action||(!active&&document.fullscreenEnabled===false&&!document.webkitFullscreenEnabled)){
-      fullscreenMessage(isIOS?'For fullscreen on iPhone, open in Safari and use Add to Home Screen if available.':'Fullscreen is unavailable in this browser or viewer.');return;
-    }
-    await action.call(target);syncFullscreen();
-  }catch{fullscreenMessage('Fullscreen is blocked by this browser or viewer.');}
-});
-document.addEventListener('fullscreenchange',syncFullscreen);
-document.addEventListener('webkitfullscreenchange',syncFullscreen);
-syncFullscreen();
 $('installInfoButton').addEventListener('click',()=>showInstallGuide(true));
 $('installCloseButton').addEventListener('click',()=>showInstallGuide(false));
 $('installDoneButton').addEventListener('click',()=>showInstallGuide(false));

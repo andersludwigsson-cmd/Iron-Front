@@ -570,7 +570,6 @@ button{-webkit-tap-highlight-color:transparent}
 @media (display-mode:standalone){
  .lobby{position:fixed;inset:0;width:100%;height:auto;min-height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);align-items:stretch;justify-content:center}
  .lobby-card{flex:1 1 auto;width:100%;max-width:none;height:auto;max-height:none;min-height:0;margin:0}
- #fullscreenButton,#fullscreenStatus{display:none!important}
 }
 </style>
 </head>
@@ -620,8 +619,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 <div class="lobby-bottom">
 <div class="lobby-actions">
-<button class="secondary main-button" id="fullscreenButton" type="button" aria-pressed="false"><span id="fullscreenLabel">FULLSCREEN</span><span aria-hidden="true">⛶</span></button>
-<div id="fullscreenStatus" role="status" style="font-size:10px;color:#a7c7c1" hidden></div>
+
 <button class="primary main-button" id="soloButton"><span>DEPLOY FORCES</span><span>→</span></button>
 <button class="secondary main-button hidden" id="hostButton"><span>02 / HOST MULTIPLAYER</span><span>↗</span></button>
 <div class="joinrow hidden"><input aria-label="Room code" autocomplete="off" id="roomInput" maxlength="5" placeholder="ROOM CODE" spellcheck="false"/><button class="joinbutton" id="joinButton">JOIN ROOM →</button></div>
