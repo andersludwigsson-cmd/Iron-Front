@@ -30,3 +30,6 @@ Live deployment entry point: index.html. Commit 22ede9dc583b0d7f8305d037d63cfed9
 
 ## GitHub source migration
 49 native ESM modules recovered directly from published 2.4.84, including safe-area CSS in shell/before.html. Exact text roundtrip verified before commit 6c0fed85b6decf6c48c770c38b19e3434934dec6. Build script, manifest, package.json and baseline tests now present. Node test execution on GitHub not yet verified. Original archive tactical tests, historical baseline and reports remain to import; no gameplay changes.
+
+## 2.4.85
+Standalone lobby fills fixed viewport inside safe-area insets, removes redundant fullscreen control and status message in installed mode. Source and published HTML updated together. Physical iPhone and CI verification pending. No AI changes.

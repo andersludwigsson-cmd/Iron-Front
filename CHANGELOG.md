@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.85
+- Maximize standalone setup viewport and hide redundant fullscreen control.
+
 ## 2.4.84
 - iOS standalone setup safe-area correction; game side margins.
 - GitHub Pages entry point updated; physical device verification pending.

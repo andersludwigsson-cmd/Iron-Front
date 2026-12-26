@@ -1,5 +1,5 @@
 {
-  "version": "2.4.84",
+  "version": "2.4.85",
   "modules": [
     "src/ai/AIPolicy.js",
     "src/ai/StrategicInvestmentPlanner.js",
@@ -51,5 +51,5 @@
     "src/client/ClientApp.js",
     "src/main.js"
   ],
-  "output": "IRON-FRONT-iPhone-v2.4.84-TEST.html"
+  "output": "IRON-FRONT-iPhone-v2.4.85-TEST.html"
 }
