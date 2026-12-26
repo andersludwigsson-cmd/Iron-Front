@@ -60,3 +60,6 @@ See PROJECT_STATE.md for verification and limitations.
 
 ## 2.4.98
 - Persist match geometry diagnostics across exit and reload.
+
+## 2.4.99
+- Size standalone match to measured visual viewport rather than percentage height.

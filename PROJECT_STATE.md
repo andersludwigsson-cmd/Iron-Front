@@ -72,3 +72,6 @@ Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running
 
 ## 2.4.98
 2.4.97 device report: inner/visual viewport 912, lobby 844, lastMatch null. Capture visible match periodically and before exit pointerdown; persist snapshot in sessionStorage across reloads. No CSS changes. Device verification pending.
+
+## 2.4.99
+2.4.98 device diagnostics: visual viewport and root 912px, game 844px, HUD 124px, battlefield 498px, operations 222px. Standalone match now uses explicit measured visualViewport.height rather than percentage height, with resize/pageshow updates. Expected battlefield 566px and operations bottom 912px at reported geometry. Lobby and HUD unchanged. Device and CI verification pending.
