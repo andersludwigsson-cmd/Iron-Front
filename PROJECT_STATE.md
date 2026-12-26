@@ -63,3 +63,6 @@ User confirmed 2.4.93 lobby layout perfect on iPhone. Preserve lobby layout; ext
 
 ## 2.4.95
 Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running version not visible in match. Match root now uses same absolute positioning as approved lobby; workarea flex fills remainder. Add 12px HUD clearance in portrait to match approved header approach. Device verification pending; no claim that OS blur is resolved. Lobby unchanged.
+
+## 2.4.96
+2.4.95 screenshot shows sharp HUD but excess bottom space. Explicit portrait standalone flex geometry for battlefield and bottom sidebar; preserve HUD and lobby. Device verification pending; no claim that viewport gap is eliminated.

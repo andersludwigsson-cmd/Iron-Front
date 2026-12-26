@@ -626,10 +626,17 @@ html.if-standalone #game .workarea{flex:1 1 0;min-height:0}
 @media (orientation:portrait){
  html.if-standalone #game .topbar{padding-top:calc(env(safe-area-inset-top,0px) + 12px);height:calc(56px + env(safe-area-inset-top,0px));flex:none}
 }
+
+/* Portrait match: anchor panel to root bottom, keep map flexible. */
+@media (orientation:portrait){
+ html.if-standalone #game .workarea{display:flex;flex-direction:column;flex:1 1 0;min-height:0;height:auto}
+ html.if-standalone #game .battlefield{flex:1 1 0;min-height:0;height:auto}
+ html.if-standalone #game .right-sidebar{position:relative;inset:auto;flex:0 0 auto;margin-top:auto;width:100%;height:calc(188px + env(safe-area-inset-bottom,0px))!important;max-height:none!important}
+}
 </style>
 <script>
 /* Check only while in setup; never interrupt a match. */
-(()=>{const version='2.4.95';if(!/^https?:$/.test(location.protocol))return;
+(()=>{const version='2.4.96';if(!/^https?:$/.test(location.protocol))return;
 let checking=false;
 async function check(){const lobby=document.querySelector('.lobby');if(checking||document.hidden||!lobby||!lobby.getClientRects().length)return;checking=true;
 try{const url=new URL('version.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!/^\d+\.\d+\.\d+$/.test(data.version)||data.version===version)return;
@@ -640,8 +647,8 @@ window.addEventListener('pageshow',check);document.addEventListener('visibilityc
 })();
 </script>
 <script>
-(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.95',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
-function init(){const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify(measure(),null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.95',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
+(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.96',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
+function init(){const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify(measure(),null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.96',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
@@ -700,7 +707,7 @@ document.addEventListener('DOMContentLoaded',init);
 </div>
 <div aria-live="polite" class="lobby-error" id="lobbyError"></div>
 <div class="install-promo hidden" id="installPromo"><span>PLAY LIKE AN APP ON IPHONE</span><button aria-haspopup="dialog" id="installInfoButton" type="button">＋ ADD TO HOME SCREEN</button></div>
-<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.95</button></div>
+<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.96</button></div>
 </div>
 </div>
 
@@ -4772,7 +4779,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.95',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.96',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],

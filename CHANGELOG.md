@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.96
+- Anchor portrait match build panel and flex battlefield.
+
 ## 2.4.95
 - Match root uses approved lobby positioning and portrait HUD clearance.
 
