@@ -92,3 +92,6 @@ Normal only: reinforcement interval 22s (was 19), early expansion 235s (was 210)
 CI run 20 passed build and 54/55 tests. Found historical CSS comment mismatch (2.4.85 vs 2.4.86) between shell and published HTML. Synchronized shell comment to published HTML; no gameplay or published file change. Full CI rerun pending.
 
 CI run 21 passed all 55 tests. Added six deterministic symmetric FFA simulations (three difficulties, two seeds, 600 simulated seconds maximum), entity finite-value checks and timing telemetry. These are CPU-only smoke tests, not human win-rate calibration. Results pending.
+
+## Match validation results
+Six of six jobs passed; five matches completed, one reached the 600s cap. Observed Easy < Normal < Hard aggregate combat activity. Freeze general AI tuning pending concrete defects. See reports/release-validation-2.4.103.md. Human Normal balance and device performance remain unverified; 2.5.0 not yet approved.
