@@ -10,3 +10,6 @@
 - [ ] Preserve Hard aggression; avoid broad AI rewrites without evidence.
 - [ ] Verify stability, performance and release regression suite.
 - [ ] Approve 2.5.0 only after final validation.
+
+## Release decision
+2.5.0 approved by user after successful pre-release CI and 18 match jobs. Unfinished historical test recovery, physical-device coverage and targeted raid/performance verification are deferred to maintenance; they are not marked passed. No further general AI tuning before release.

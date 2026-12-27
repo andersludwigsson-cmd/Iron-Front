@@ -97,3 +97,6 @@ CI run 21 passed all 55 tests. Added six deterministic symmetric FFA simulations
 Six of six jobs passed; five matches completed, one reached the 600s cap. Observed Easy < Normal < Hard aggregate combat activity. Freeze general AI tuning pending concrete defects. See reports/release-validation-2.4.103.md. Human Normal balance and device performance remain unverified; 2.5.0 not yet approved.
 
 Final map validation: 12 symmetric FFA runs on Iron Flats and Twin Crossing, two seeds per difficulty and map, same 600s cap. No gameplay changes. Results pending.
+
+## 2.5.0 release
+User approved release after final review. Gameplay frozen at 2.4.103; version metadata only. Pre-release CI 55/55; 18/18 match jobs passed across three maps and difficulties, 11 matches ended and seven reached the 600s cap. Remaining limitations: isolated slow ticks, no comprehensive physical-device or landscape validation, human Normal calibration and historical tactical tests not fully verified. These are deferred, not claimed complete. Release CI and Pages deployment pending.

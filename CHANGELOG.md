@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0
+- Stable release of the 2.4.103 gameplay baseline: difficulty pacing, tactical AI, construction recovery, standalone iPhone layout and update handling.
+- Pre-release validation: 55 automated tests and 18 symmetric FFA jobs across all three maps.
+- No gameplay changes from 2.4.103.
+
 ## 2.4.103
 - Normal: modest pacing adjustment between Easy and Hard; no unit stat changes.
 
