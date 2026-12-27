@@ -87,3 +87,6 @@ Easy only: reinforcement interval 32s, batch 3, early expansion 290s, minimum 12
 
 ## 2.4.103
 Normal only: reinforcement interval 22s (was 19), early expansion 235s (was 210), offensive gathering recovery 6s using existing Easy gate. Easy and Hard unchanged. Match and CI validation pending.
+
+## 2.4.103 — CI synchronization
+CI run 20 passed build and 54/55 tests. Found historical CSS comment mismatch (2.4.85 vs 2.4.86) between shell and published HTML. Synchronized shell comment to published HTML; no gameplay or published file change. Full CI rerun pending.
