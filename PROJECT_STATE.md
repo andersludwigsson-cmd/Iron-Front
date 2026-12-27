@@ -100,3 +100,6 @@ Final map validation: 12 symmetric FFA runs on Iron Flats and Twin Crossing, two
 
 ## 2.5.0 release
 User approved release after final review. Gameplay frozen at 2.4.103; version metadata only. Pre-release CI 55/55; 18/18 match jobs passed across three maps and difficulties, 11 matches ended and seven reached the 600s cap. Remaining limitations: isolated slow ticks, no comprehensive physical-device or landscape validation, human Normal calibration and historical tactical tests not fully verified. These are deferred, not claimed complete. Release CI and Pages deployment pending.
+
+## 2.5.1 — player command consistency
+Unified desktop and mobile Select Army behavior. Excludes harvesters, MCVs and dead units; clears conflicting placement/rally/order modes. 2.5.0 CI run 25 passed. No AI changes. New CI and manual UI validation pending.

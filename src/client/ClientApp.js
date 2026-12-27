@@ -355,7 +355,8 @@ function refreshMobileActions(){
 function resetTouchModes(){mobileOrderMode=null;attackMove=false;buildMode=null;rallyBuildingId=null;refreshMobileActions();updateHud();}
 function selectArmy(){
   if(!scene)return;
-  selected=new Set(scene.entities.filter(e=>e.team===team&&e.kind==='unit'&&e.type!=='harvester').map(e=>e.id));
+  selected=new Set(scene.entities.filter(e=>e.team===team&&e.kind==='unit'&&e.hp>0&&e.type!=='harvester'&&e.type!=='mcv').map(e=>e.id));
+  rallyBuildingId=null;buildMode=null;mobileOrderMode=null;attackMove=false;
   updateHud();toast(`${selected.size} combat units selected`);
 }
 function mobileTap(at){
@@ -936,7 +937,7 @@ document.addEventListener('keydown',e=>{
   else if(action==='rally')startRallyPlacement();
   else if(action==='attackMove'){attackMove=!attackMove;buildMode=null;rallyBuildingId=null;mobileOrderMode=null;toast(attackMove?'Attack-move: left click destination':'Attack-move cancelled');updateHud();}
   else if(action==='home'){cam.x=scene?.spawns?.[team]?.[0]||280;cam.y=scene?.spawns?.[team]?.[1]||780;constrainCamera();}
-  else if(action==='selectArmy'){selected=new Set(scene.entities.filter(u=>u.team===team&&u.kind==='unit').map(u=>u.id));rallyBuildingId=null;updateHud();}
+  else if(action==='selectArmy'){selectArmy();}
   else if(action==='build'){
     const job=scene.buildJobs?.[team];
     if(job?.type===type&&job.ready){buildMode=type;playSound('click',{ui:true});}

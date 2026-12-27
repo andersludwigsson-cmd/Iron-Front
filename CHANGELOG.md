@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1
+- Unified army selection across desktop and mobile; excludes economic and construction units and clears conflicting command modes.
+
+
 ## 2.5.0
 - Stable release of the 2.4.103 gameplay baseline: difficulty pacing, tactical AI, construction recovery, standalone iPhone layout and update handling.
 - Pre-release validation: 55 automated tests and 18 symmetric FFA jobs across all three maps.
