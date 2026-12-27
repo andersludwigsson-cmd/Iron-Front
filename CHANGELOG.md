@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.101
+- Center faction elimination announcements.
+- Allow paid ready buildings to deploy after HQ loss within existing construction reach; preserve new construction requirements.
+
+
 ## 2.4.97
 - Capture match layout diagnostics on exit.
 

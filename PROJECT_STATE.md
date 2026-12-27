@@ -78,3 +78,6 @@ Match screenshot after 2.4.94 showed persistent top blur and bottom gap; running
 
 ## 2.4.100
 Device report reused 2.4.98 snapshot in 2.4.99. Version-specific diagnostic storage, capture errors reported, observe game visibility/style changes, record requested viewport height. No layout changes. Diagnostic script syntax checked; device and CI pending.
+
+## 2.4.101
+Centered elimination banner. Paid ready structures may be deployed near surviving friendly buildings without HQ or former tech prerequisite. New construction and unfinished progress still require HQ. AI profiles unchanged. Device and CI validation pending.

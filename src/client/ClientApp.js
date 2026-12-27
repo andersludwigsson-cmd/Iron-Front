@@ -973,7 +973,7 @@ function updateHud(){if(!scene)return;
   const hostileStructures=scene.entities.filter(e=>!clientAlly(team,e.team)&&e.kind==='building'&&canDisplay(e)).length;
   $('enemyStatus').textContent=scene.ended?'SECTOR CLEARED':`${hostileStructures} ENEMY STRUCTURES SPOTTED`;
   const hasCommand=myBuildings.some(e=>e.type==='hq'&&e.progress>=1);
-  if(!hasCommand&&buildMode){buildMode=null;toast('No Command Center. Deploy an MCV to restore construction.','error');}
+  if(!hasCommand&&buildMode&&!(buildJob?.ready&&buildJob.type===buildMode)){buildMode=null;toast('No Command Center. Deploy an MCV to restore construction.','error');}
   const bs=money+':'+buildMode+':'+power.low+':'+hasCommand+':'+hasBuilding('generator')+':'+hasBuilding('radar')+':'+hasBuilding('tech')+':'+(buildJob?buildJob.type+':'+buildJob.remaining.toFixed(1)+':'+buildJob.ready:'');
   if(rallyBuildingId!=null&&selectedRallyTarget()?.id!==rallyBuildingId)rallyBuildingId=null;
   $('buildNotice').classList.toggle('hidden',!buildMode&&!attackMove&&!mobileOrderMode&&rallyBuildingId==null);
@@ -1002,7 +1002,7 @@ function updateHud(){if(!scene)return;
   $('buildNotice').textContent=rallyBuildingId!=null?(hasTouch()?'RALLY POINT · TAP LAND · CANCEL TO EXIT':'RALLY POINT · CLICK LAND · ESC CANCEL'):buildMode?`PLACE ${BUILDS[buildMode].name.toUpperCase()} · ${hasTouch()?'TAP MAP · CANCEL TO EXIT':'LEFT CLICK MAP · ESC CANCEL'}`:mobileOrderMode?`${mobileOrderMode==='move'?'MOVE':'ATTACK MOVE'} · TAP MAP TO ORDER`: 'ATTACK MOVE · LEFT CLICK TARGET AREA · ESC CANCEL';
   if(buildSignature!==bs){buildSignature=bs;$('buildCards').innerHTML=Object.entries(BUILDS).map(([typ,b])=>{
     const isJob=buildJob?.type===typ,progress=isJob?Math.max(0,Math.min(100,100*(1-buildJob.remaining/buildJob.total))):0;
-    const disabled=!hasCommand||(!isJob&&(!!buildJob||money<b.cost||!techAvailable(b)))||(isJob&&(!buildJob.ready||!techAvailable(b)));
+    const disabled=isJob?!buildJob.ready:(!hasCommand||!!buildJob||money<b.cost||!techAvailable(b));
     return `<button class="build-card ${buildMode===typ?'active':''} ${isJob?'constructing':''}" data-build="${typ}" ${disabled?'disabled':''} title="${b.name}"><span class="card-emblem construction-icon" style="--progress:${isJob?progress:100}%"><img class="build-art-ghost" alt="" src="${buildArtwork(typ)}"><img class="build-art-progress" alt="" src="${buildArtwork(typ)}"></span><span class="card-data"><strong>${b.name}</strong><small>${isJob?(buildJob.ready?'READY · TAP TO PLACE':buildJob.remaining.toFixed(1)+'s · CONSTRUCTING'):(buildJob?'CONSTRUCTION BUSY':!techAvailable(b)?'REQUIRES '+names[b.requires]:b.desc)} · ${b.hot}</small></span><span class="card-cost">${isJob?(buildJob.ready?'PLACE':Math.round(progress)+'%'):'⬡ '+b.cost}</span></button>`;
   }).join('')+(buildJob?`<div class="construction-info">${buildJob.ready?'BUILDING READY':`CONSTRUCTING ${Math.round(100*(1-buildJob.remaining/buildJob.total))}%`} <button type="button" data-cancel-build>CANCEL · REFUND</button></div>`:'');}
   const chosen=scene.entities.filter(e=>selected.has(e.id)&&canDisplay(e));
@@ -1486,9 +1486,9 @@ function drawMap(t){
   for(const u of all){if(!selected.has(u.id)||u.team!==team||u.kind!=='unit'||!u.order)continue;const target=u.order.type==='attack'?scene.entities.find(e=>e.id===u.order.targetId):u.order;if(!target)continue;
     c.save();c.strokeStyle='#9bf8c099';c.lineWidth=1.5;c.setLineDash([7,6]);c.beginPath();c.moveTo(u.x,u.y);c.lineTo(target.x,target.y);c.stroke();c.setLineDash([]);c.beginPath();c.arc(target.x,target.y,9,0,Math.PI*2);c.stroke();c.restore();}
   if(buildMode && scene.buildJobs?.[team]?.ready && pointer.inside){const b=BUILDS[buildMode],r=b.r,there={x:pointer.wx,y:pointer.wy};
-    const valid=visibleAt(there.x,there.y)&&scene.entities.some(e=>e.team===team&&e.type==='hq'&&e.progress>=1)&&there.x>70&&there.x<WORLD.w-70&&there.y>70&&there.y<WORLD.h-70&&
+    const valid=visibleAt(there.x,there.y)&&there.x>70&&there.x<WORLD.w-70&&there.y>70&&there.y<WORLD.h-70&&
       !scene.entities.some(e=>length(e.x-there.x,e.y-there.y)<e.r+r+16)&&!scene.ore.some(o=>length(o.x-there.x,o.y-there.y)<r+55)&&![[0,0],[r*.64,0],[-r*.64,0],[0,r*.64],[0,-r*.64]].some(([dx,dy])=>clientWater(there.x+dx,there.y+dy))&&
-      scene.entities.some(e=>e.team===team&&e.kind==='building'&&e.progress>=1&&length(e.x-there.x,e.y-there.y)<360);
+      scene.entities.some(e=>e.team===team&&e.kind==='building'&&e.hp>0&&e.progress>=1&&length(e.x-there.x,e.y-there.y)<=360);
     c.globalAlpha=.25;ellipse(c,there.x,there.y,r+10,r+10,valid?'#6bedd1':'#ff6767');c.globalAlpha=1;
     c.lineWidth=3;c.strokeStyle=valid?'#84ffdb':'#ff7c73';c.beginPath();c.arc(there.x,there.y,r+10,0,Math.PI*2);c.stroke();
     c.fillStyle=valid?'#96fff3':'#ff8880';c.textAlign='center';c.font='700 14px monospace';c.fillText(valid?'DEPLOY':'BLOCKED',there.x,there.y-r-25);

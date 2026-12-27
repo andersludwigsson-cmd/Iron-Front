@@ -449,11 +449,11 @@ button{-webkit-tap-highlight-color:transparent}
 .repair-control[data-repairing="true"]{border-color:#e6b76d;background:#523a25;color:#ffe5b4}
 .repair-sidebar{display:block;width:100%;margin:10px 0 4px;padding:11px 10px;font-size:11px}
 .repair-cost-label{font-size:10px;line-height:1.6;margin-top:7px;color:#91c7b6}
-.elimination-banner{position:absolute;left:50%;top:76px;z-index:9;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#13252cf3;border:1px solid #dbaf79;box-shadow:0 8px 32px #000a;padding:13px 19px;text-align:center;color:#fff0cc;font:900 15px/1.2 var(--display);letter-spacing:1.25px;pointer-events:none}
+.elimination-banner{position:absolute;left:50%;top:50%;z-index:9;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 24px);background:#13252cf3;border:1px solid #dbaf79;box-shadow:0 8px 32px #000a;padding:13px 19px;text-align:center;color:#fff0cc;font:900 15px/1.2 var(--display);letter-spacing:1.25px;pointer-events:none}
 @media(pointer:coarse){
  .mobile-tray-head{grid-template-columns:minmax(0,1fr) auto auto auto}
  .mobile-tray-head .repair-control{min-height:24px;padding:3px 7px;font-size:9px}
- .elimination-banner{top:55px;font-size:13px;padding:10px 12px}
+ .elimination-banner{font-size:13px;padding:10px 12px}
 }
 
 
@@ -636,7 +636,7 @@ html.if-standalone #game .workarea{flex:1 1 0;min-height:0}
 </style>
 <script>
 /* Check only while in setup; never interrupt a match. */
-(()=>{const version='2.4.100';if(!/^https?:$/.test(location.protocol))return;
+(()=>{const version='2.4.101';if(!/^https?:$/.test(location.protocol))return;
 let checking=false;
 async function check(){const lobby=document.querySelector('.lobby');if(checking||document.hidden||!lobby||!lobby.getClientRects().length)return;checking=true;
 try{const url=new URL('version.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!/^\d+\.\d+\.\d+$/.test(data.version)||data.version===version)return;
@@ -647,10 +647,10 @@ window.addEventListener('pageshow',check);document.addEventListener('visibilityc
 })();
 </script>
 <script>
-(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.100',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
-let lastMatch=null;let captureError=null;try{lastMatch=JSON.parse(sessionStorage.getItem('if-match-layout-2.4.100')||'null')}catch{}
-function captureMatch(){try{const game=document.getElementById('game');if(!game||!game.getClientRects().length)return;const selectors=['html','body','#game','.topbar','.workarea','.battlefield','#operations','.mobile-tray-head','#buildCards','#trainCards','#buildCards .build-card'];const nodes={};for(const q of selectors){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);nodes[q]={y:r.y,height:r.height,bottom:r.bottom,display:s.display,position:s.position,cssHeight:s.height,paddingBottom:s.paddingBottom,flex:s.flex,overflow:s.overflow};}lastMatch={...measure(),nodes,requestedHeight:game.style.getPropertyValue('--match-viewport-height')};try{sessionStorage.setItem('if-match-layout-2.4.100',JSON.stringify(lastMatch))}catch{} }catch(e){captureError=String(e)}}
-function init(){setInterval(captureMatch,1000);const game=document.getElementById('game');if(game)new MutationObserver(()=>requestAnimationFrame(captureMatch)).observe(game,{attributes:true,attributeFilter:['class','style']});document.addEventListener('pointerdown',e=>{if(e.target.closest('#exitButton'))captureMatch()},true);document.getElementById('exitButton')?.addEventListener('click',captureMatch,true);const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify({...measure(),lastMatch,captureError},null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.100',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
+(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.101',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
+let lastMatch=null;let captureError=null;try{lastMatch=JSON.parse(sessionStorage.getItem('if-match-layout-2.4.101')||'null')}catch{}
+function captureMatch(){try{const game=document.getElementById('game');if(!game||!game.getClientRects().length)return;const selectors=['html','body','#game','.topbar','.workarea','.battlefield','#operations','.mobile-tray-head','#buildCards','#trainCards','#buildCards .build-card'];const nodes={};for(const q of selectors){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);nodes[q]={y:r.y,height:r.height,bottom:r.bottom,display:s.display,position:s.position,cssHeight:s.height,paddingBottom:s.paddingBottom,flex:s.flex,overflow:s.overflow};}lastMatch={...measure(),nodes,requestedHeight:game.style.getPropertyValue('--match-viewport-height')};try{sessionStorage.setItem('if-match-layout-2.4.101',JSON.stringify(lastMatch))}catch{} }catch(e){captureError=String(e)}}
+function init(){setInterval(captureMatch,1000);const game=document.getElementById('game');if(game)new MutationObserver(()=>requestAnimationFrame(captureMatch)).observe(game,{attributes:true,attributeFilter:['class','style']});document.addEventListener('pointerdown',e=>{if(e.target.closest('#exitButton'))captureMatch()},true);document.getElementById('exitButton')?.addEventListener('click',captureMatch,true);const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify({...measure(),lastMatch,captureError},null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.101',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded',fitMatch);window.addEventListener('
 </div>
 <div aria-live="polite" class="lobby-error" id="lobbyError"></div>
 <div class="install-promo hidden" id="installPromo"><span>PLAY LIKE AN APP ON IPHONE</span><button aria-haspopup="dialog" id="installInfoButton" type="button">＋ ADD TO HOME SCREEN</button></div>
-<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.100</button></div>
+<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.101</button></div>
 </div>
 </div>
 
@@ -3198,8 +3198,6 @@ class ConstructionSystem {
     const {BUILDINGS,UNITS,asType,hasHQ,unlocked,occupied,nearOre,hasConstructionReach,makeEntity,statCount,msg,send,W,H}=this.c;
     const job=g.buildJobs[t],x=Number(msgIn.x),y=Number(msgIn.y);
     if(!job||!job.ready||!Number.isFinite(x)||!Number.isFinite(y))return;
-    if(!hasHQ(g,t))return send(g.players[t]?.ws,{type:'error',text:'Deploy an MCV to restore construction'});
-    if(!unlocked(g,t,BUILDINGS[job.type]))return send(g.players[t]?.ws,{type:'error',text:'Required technology is offline'});
     const d=BUILDINGS[job.type];
     if(x<70||x>W-70||y<70||y>H-70||occupied(g,x,y,d.r)||nearOre(g,x,y,d.r)||!hasConstructionReach(g,t,x,y))return send(g.players[t]?.ws,{type:'error',text:'Placement blocked, try another location'});
     const building=makeEntity(job.type,t,x,y,true);g.entities.push(building);
@@ -4786,7 +4784,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.100',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.101',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
@@ -4976,7 +4974,7 @@ function revokeTechJobs(g,t){
     g.matchStats[t].creditsRefunded+=refund;msg(g,t,`Tech Center lost: advanced orders refunded (+${refund})`);}
 }
 function hasHQ(g,t){return g.entities.some(e=>e.team===t&&e.type==='hq'&&e.kind==='building'&&e.hp>0&&e.progress>=1);}
-function hasConstructionReach(g,t,x,y){return hasHQ(g,t)&&g.entities.some(e=>e.team===t&&e.kind==='building'&&e.progress===1&&dist(e,{x,y})<=360);}
+function hasConstructionReach(g,t,x,y){return g.entities.some(e=>e.team===t&&e.kind==='building'&&e.hp>0&&e.progress===1&&dist(e,{x,y})<=360);}
 function msg(g,t,text){broadcast(g,{type:'notice',text,team:t});}
 const constructionSystem=new ConstructionSystem({BUILDINGS,UNITS,asType,hasHQ,unlocked,occupied,nearOre,hasConstructionReach,makeEntity,statCount,msg,send,W,H,powerRate,releaseIncludedHarvester:(g,b)=>productionSystem.releaseIncludedHarvester(g,b)});
 const productionLanePlanner=new ProductionLanePlanner({UNITS,TRAINING,unlocked});
@@ -8154,7 +8152,7 @@ function updateHud(){if(!scene)return;
   const hostileStructures=scene.entities.filter(e=>!clientAlly(team,e.team)&&e.kind==='building'&&canDisplay(e)).length;
   $('enemyStatus').textContent=scene.ended?'SECTOR CLEARED':`${hostileStructures} ENEMY STRUCTURES SPOTTED`;
   const hasCommand=myBuildings.some(e=>e.type==='hq'&&e.progress>=1);
-  if(!hasCommand&&buildMode){buildMode=null;toast('No Command Center. Deploy an MCV to restore construction.','error');}
+  if(!hasCommand&&buildMode&&!(buildJob?.ready&&buildJob.type===buildMode)){buildMode=null;toast('No Command Center. Deploy an MCV to restore construction.','error');}
   const bs=money+':'+buildMode+':'+power.low+':'+hasCommand+':'+hasBuilding('generator')+':'+hasBuilding('radar')+':'+hasBuilding('tech')+':'+(buildJob?buildJob.type+':'+buildJob.remaining.toFixed(1)+':'+buildJob.ready:'');
   if(rallyBuildingId!=null&&selectedRallyTarget()?.id!==rallyBuildingId)rallyBuildingId=null;
   $('buildNotice').classList.toggle('hidden',!buildMode&&!attackMove&&!mobileOrderMode&&rallyBuildingId==null);
@@ -8183,7 +8181,7 @@ function updateHud(){if(!scene)return;
   $('buildNotice').textContent=rallyBuildingId!=null?(hasTouch()?'RALLY POINT · TAP LAND · CANCEL TO EXIT':'RALLY POINT · CLICK LAND · ESC CANCEL'):buildMode?`PLACE ${BUILDS[buildMode].name.toUpperCase()} · ${hasTouch()?'TAP MAP · CANCEL TO EXIT':'LEFT CLICK MAP · ESC CANCEL'}`:mobileOrderMode?`${mobileOrderMode==='move'?'MOVE':'ATTACK MOVE'} · TAP MAP TO ORDER`: 'ATTACK MOVE · LEFT CLICK TARGET AREA · ESC CANCEL';
   if(buildSignature!==bs){buildSignature=bs;$('buildCards').innerHTML=Object.entries(BUILDS).map(([typ,b])=>{
     const isJob=buildJob?.type===typ,progress=isJob?Math.max(0,Math.min(100,100*(1-buildJob.remaining/buildJob.total))):0;
-    const disabled=!hasCommand||(!isJob&&(!!buildJob||money<b.cost||!techAvailable(b)))||(isJob&&(!buildJob.ready||!techAvailable(b)));
+    const disabled=isJob?!buildJob.ready:(!hasCommand||!!buildJob||money<b.cost||!techAvailable(b));
     return `<button class="build-card ${buildMode===typ?'active':''} ${isJob?'constructing':''}" data-build="${typ}" ${disabled?'disabled':''} title="${b.name}"><span class="card-emblem construction-icon" style="--progress:${isJob?progress:100}%"><img class="build-art-ghost" alt="" src="${buildArtwork(typ)}"><img class="build-art-progress" alt="" src="${buildArtwork(typ)}"></span><span class="card-data"><strong>${b.name}</strong><small>${isJob?(buildJob.ready?'READY · TAP TO PLACE':buildJob.remaining.toFixed(1)+'s · CONSTRUCTING'):(buildJob?'CONSTRUCTION BUSY':!techAvailable(b)?'REQUIRES '+names[b.requires]:b.desc)} · ${b.hot}</small></span><span class="card-cost">${isJob?(buildJob.ready?'PLACE':Math.round(progress)+'%'):'⬡ '+b.cost}</span></button>`;
   }).join('')+(buildJob?`<div class="construction-info">${buildJob.ready?'BUILDING READY':`CONSTRUCTING ${Math.round(100*(1-buildJob.remaining/buildJob.total))}%`} <button type="button" data-cancel-build>CANCEL · REFUND</button></div>`:'');}
   const chosen=scene.entities.filter(e=>selected.has(e.id)&&canDisplay(e));
@@ -8667,9 +8665,9 @@ function drawMap(t){
   for(const u of all){if(!selected.has(u.id)||u.team!==team||u.kind!=='unit'||!u.order)continue;const target=u.order.type==='attack'?scene.entities.find(e=>e.id===u.order.targetId):u.order;if(!target)continue;
     c.save();c.strokeStyle='#9bf8c099';c.lineWidth=1.5;c.setLineDash([7,6]);c.beginPath();c.moveTo(u.x,u.y);c.lineTo(target.x,target.y);c.stroke();c.setLineDash([]);c.beginPath();c.arc(target.x,target.y,9,0,Math.PI*2);c.stroke();c.restore();}
   if(buildMode && scene.buildJobs?.[team]?.ready && pointer.inside){const b=BUILDS[buildMode],r=b.r,there={x:pointer.wx,y:pointer.wy};
-    const valid=visibleAt(there.x,there.y)&&scene.entities.some(e=>e.team===team&&e.type==='hq'&&e.progress>=1)&&there.x>70&&there.x<WORLD.w-70&&there.y>70&&there.y<WORLD.h-70&&
+    const valid=visibleAt(there.x,there.y)&&there.x>70&&there.x<WORLD.w-70&&there.y>70&&there.y<WORLD.h-70&&
       !scene.entities.some(e=>length(e.x-there.x,e.y-there.y)<e.r+r+16)&&!scene.ore.some(o=>length(o.x-there.x,o.y-there.y)<r+55)&&![[0,0],[r*.64,0],[-r*.64,0],[0,r*.64],[0,-r*.64]].some(([dx,dy])=>clientWater(there.x+dx,there.y+dy))&&
-      scene.entities.some(e=>e.team===team&&e.kind==='building'&&e.progress>=1&&length(e.x-there.x,e.y-there.y)<360);
+      scene.entities.some(e=>e.team===team&&e.kind==='building'&&e.hp>0&&e.progress>=1&&length(e.x-there.x,e.y-there.y)<=360);
     c.globalAlpha=.25;ellipse(c,there.x,there.y,r+10,r+10,valid?'#6bedd1':'#ff6767');c.globalAlpha=1;
     c.lineWidth=3;c.strokeStyle=valid?'#84ffdb':'#ff7c73';c.beginPath();c.arc(there.x,there.y,r+10,0,Math.PI*2);c.stroke();
     c.fillStyle=valid?'#96fff3':'#ff8880';c.textAlign='center';c.font='700 14px monospace';c.fillText(valid?'DEPLOY':'BLOCKED',there.x,there.y-r-25);

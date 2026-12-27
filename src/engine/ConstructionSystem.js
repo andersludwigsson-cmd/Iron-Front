@@ -20,8 +20,6 @@ class ConstructionSystem {
     const {BUILDINGS,UNITS,asType,hasHQ,unlocked,occupied,nearOre,hasConstructionReach,makeEntity,statCount,msg,send,W,H}=this.c;
     const job=g.buildJobs[t],x=Number(msgIn.x),y=Number(msgIn.y);
     if(!job||!job.ready||!Number.isFinite(x)||!Number.isFinite(y))return;
-    if(!hasHQ(g,t))return send(g.players[t]?.ws,{type:'error',text:'Deploy an MCV to restore construction'});
-    if(!unlocked(g,t,BUILDINGS[job.type]))return send(g.players[t]?.ws,{type:'error',text:'Required technology is offline'});
     const d=BUILDINGS[job.type];
     if(x<70||x>W-70||y<70||y>H-70||occupied(g,x,y,d.r)||nearOre(g,x,y,d.r)||!hasConstructionReach(g,t,x,y))return send(g.players[t]?.ws,{type:'error',text:'Placement blocked, try another location'});
     const building=makeEntity(job.type,t,x,y,true);g.entities.push(building);

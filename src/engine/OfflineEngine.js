@@ -172,7 +172,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.100',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.101',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
@@ -362,7 +362,7 @@ function revokeTechJobs(g,t){
     g.matchStats[t].creditsRefunded+=refund;msg(g,t,`Tech Center lost: advanced orders refunded (+${refund})`);}
 }
 function hasHQ(g,t){return g.entities.some(e=>e.team===t&&e.type==='hq'&&e.kind==='building'&&e.hp>0&&e.progress>=1);}
-function hasConstructionReach(g,t,x,y){return hasHQ(g,t)&&g.entities.some(e=>e.team===t&&e.kind==='building'&&e.progress===1&&dist(e,{x,y})<=360);}
+function hasConstructionReach(g,t,x,y){return g.entities.some(e=>e.team===t&&e.kind==='building'&&e.hp>0&&e.progress===1&&dist(e,{x,y})<=360);}
 function msg(g,t,text){broadcast(g,{type:'notice',text,team:t});}
 const constructionSystem=new ConstructionSystem({BUILDINGS,UNITS,asType,hasHQ,unlocked,occupied,nearOre,hasConstructionReach,makeEntity,statCount,msg,send,W,H,powerRate,releaseIncludedHarvester:(g,b)=>productionSystem.releaseIncludedHarvester(g,b)});
 const productionLanePlanner=new ProductionLanePlanner({UNITS,TRAINING,unlocked});
