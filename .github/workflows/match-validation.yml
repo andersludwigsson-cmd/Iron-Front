@@ -16,14 +16,15 @@ jobs:
       matrix:
         difficulty: [easy, normal, hard]
         seed: [42, 137]
+        map: [drylands, twin]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tools/validate-match.js ${{ matrix.difficulty }} ${{ matrix.seed }} > match.json
+      - run: node tools/validate-match.js ${{ matrix.difficulty }} ${{ matrix.seed }} ${{ matrix.map }} > match.json
       - run: cat match.json
       - uses: actions/upload-artifact@v4
         with:
-          name: match-${{ matrix.difficulty }}-${{ matrix.seed }}
+          name: match-${{ matrix.map }}-${{ matrix.difficulty }}-${{ matrix.seed }}
           path: match.json

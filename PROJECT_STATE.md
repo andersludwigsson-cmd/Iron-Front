@@ -95,3 +95,5 @@ CI run 21 passed all 55 tests. Added six deterministic symmetric FFA simulations
 
 ## Match validation results
 Six of six jobs passed; five matches completed, one reached the 600s cap. Observed Easy < Normal < Hard aggregate combat activity. Freeze general AI tuning pending concrete defects. See reports/release-validation-2.4.103.md. Human Normal balance and device performance remain unverified; 2.5.0 not yet approved.
+
+Final map validation: 12 symmetric FFA runs on Iron Flats and Twin Crossing, two seeds per difficulty and map, same 600s cap. No gameplay changes. Results pending.
