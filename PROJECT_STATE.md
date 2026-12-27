@@ -84,3 +84,6 @@ Centered elimination banner. Paid ready structures may be deployed near survivin
 
 ## 2.4.102
 Easy only: reinforcement interval 32s, batch 3, early expansion 290s, minimum 12s gathering after previous offensive (except incoming threats or counterpressure). Normal/Hard unchanged. Match validation pending.
+
+## 2.4.103
+Normal only: reinforcement interval 22s (was 19), early expansion 235s (was 210), offensive gathering recovery 6s using existing Easy gate. Easy and Hard unchanged. Match and CI validation pending.

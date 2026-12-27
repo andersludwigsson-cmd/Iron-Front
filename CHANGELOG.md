@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.103
+- Normal: modest pacing adjustment between Easy and Hard; no unit stat changes.
+
+
 ## 2.4.102
 - Slightly reduced Easy offensive pressure; no unit stat changes.
 
