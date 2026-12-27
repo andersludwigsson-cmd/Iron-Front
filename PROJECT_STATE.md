@@ -81,3 +81,6 @@ Device report reused 2.4.98 snapshot in 2.4.99. Version-specific diagnostic stor
 
 ## 2.4.101
 Centered elimination banner. Paid ready structures may be deployed near surviving friendly buildings without HQ or former tech prerequisite. New construction and unfinished progress still require HQ. AI profiles unchanged. Device and CI validation pending.
+
+## 2.4.102
+Easy only: reinforcement interval 32s, batch 3, early expansion 290s, minimum 12s gathering after previous offensive (except incoming threats or counterpressure). Normal/Hard unchanged. Match validation pending.

@@ -373,6 +373,7 @@ class TacticalController {
     let counterPlan=modern&&!incoming&&(!concentrated||nearby.length>=needed)?counterPressureDoctrine.plan(g,t,{home,
       defenders,nearby,army:tacticalArmy,recentThreat,policy}):null;
     if(!enemy&&!counterPlan||incoming&&!pressure)return;
+    if(policy.offensiveRecovery&&s.waveIndex>0&&!incoming&&!counterPlan&&now-s.phaseSince<policy.offensiveRecovery)return;
     const coordinated=aiCoalitionSchedule(g,t,policy,home,staging);
     if(coordinated?.hold)return;
     const commonPlan=coordinated?.plan||null;

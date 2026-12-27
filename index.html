@@ -636,7 +636,7 @@ html.if-standalone #game .workarea{flex:1 1 0;min-height:0}
 </style>
 <script>
 /* Check only while in setup; never interrupt a match. */
-(()=>{const version='2.4.101';if(!/^https?:$/.test(location.protocol))return;
+(()=>{const version='2.4.102';if(!/^https?:$/.test(location.protocol))return;
 let checking=false;
 async function check(){const lobby=document.querySelector('.lobby');if(checking||document.hidden||!lobby||!lobby.getClientRects().length)return;checking=true;
 try{const url=new URL('version.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!/^\d+\.\d+\.\d+$/.test(data.version)||data.version===version)return;
@@ -647,10 +647,10 @@ window.addEventListener('pageshow',check);document.addEventListener('visibilityc
 })();
 </script>
 <script>
-(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.101',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
-let lastMatch=null;let captureError=null;try{lastMatch=JSON.parse(sessionStorage.getItem('if-match-layout-2.4.101')||'null')}catch{}
-function captureMatch(){try{const game=document.getElementById('game');if(!game||!game.getClientRects().length)return;const selectors=['html','body','#game','.topbar','.workarea','.battlefield','#operations','.mobile-tray-head','#buildCards','#trainCards','#buildCards .build-card'];const nodes={};for(const q of selectors){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);nodes[q]={y:r.y,height:r.height,bottom:r.bottom,display:s.display,position:s.position,cssHeight:s.height,paddingBottom:s.paddingBottom,flex:s.flex,overflow:s.overflow};}lastMatch={...measure(),nodes,requestedHeight:game.style.getPropertyValue('--match-viewport-height')};try{sessionStorage.setItem('if-match-layout-2.4.101',JSON.stringify(lastMatch))}catch{} }catch(e){captureError=String(e)}}
-function init(){setInterval(captureMatch,1000);const game=document.getElementById('game');if(game)new MutationObserver(()=>requestAnimationFrame(captureMatch)).observe(game,{attributes:true,attributeFilter:['class','style']});document.addEventListener('pointerdown',e=>{if(e.target.closest('#exitButton'))captureMatch()},true);document.getElementById('exitButton')?.addEventListener('click',captureMatch,true);const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify({...measure(),lastMatch,captureError},null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.101',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
+(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.4.102',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
+let lastMatch=null;let captureError=null;try{lastMatch=JSON.parse(sessionStorage.getItem('if-match-layout-2.4.102')||'null')}catch{}
+function captureMatch(){try{const game=document.getElementById('game');if(!game||!game.getClientRects().length)return;const selectors=['html','body','#game','.topbar','.workarea','.battlefield','#operations','.mobile-tray-head','#buildCards','#trainCards','#buildCards .build-card'];const nodes={};for(const q of selectors){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);nodes[q]={y:r.y,height:r.height,bottom:r.bottom,display:s.display,position:s.position,cssHeight:s.height,paddingBottom:s.paddingBottom,flex:s.flex,overflow:s.overflow};}lastMatch={...measure(),nodes,requestedHeight:game.style.getPropertyValue('--match-viewport-height')};try{sessionStorage.setItem('if-match-layout-2.4.102',JSON.stringify(lastMatch))}catch{} }catch(e){captureError=String(e)}}
+function init(){setInterval(captureMatch,1000);const game=document.getElementById('game');if(game)new MutationObserver(()=>requestAnimationFrame(captureMatch)).observe(game,{attributes:true,attributeFilter:['class','style']});document.addEventListener('pointerdown',e=>{if(e.target.closest('#exitButton'))captureMatch()},true);document.getElementById('exitButton')?.addEventListener('click',captureMatch,true);const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify({...measure(),lastMatch,captureError},null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.4.102',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded',fitMatch);window.addEventListener('
 </div>
 <div aria-live="polite" class="lobby-error" id="lobbyError"></div>
 <div class="install-promo hidden" id="installPromo"><span>PLAY LIKE AN APP ON IPHONE</span><button aria-haspopup="dialog" id="installInfoButton" type="button">＋ ADD TO HOME SCREEN</button></div>
-<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.101</button></div>
+<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.4.102</button></div>
 </div>
 </div>
 
@@ -854,7 +854,7 @@ for(const [level,weight] of [['easy',.65],['normal',.85],['hard',1]]){
 // decision pacing and coordination, not production, damage, income or vision buffs.
 const AI_PRESSURE_SETTINGS={
   easy:  {economyInterval:5.2,tacticInterval:4.0,queueDepth:2,assemble:6,minimum:4,maxGather:92,
-          stagingTime:30,attackTime:195,defenders:1,reinforceBatch:4,reinforceInterval:27,pressureTarget:.45},
+          stagingTime:30,attackTime:195,defenders:1,reinforceBatch:3,reinforceInterval:32,pressureTarget:.45},
   normal:{economyInterval:3.0,tacticInterval:2.4,queueDepth:4,assemble:8,minimum:5,maxGather:88,
           stagingTime:25,attackTime:235,defenders:1,reinforceBatch:3,reinforceInterval:19,pressureTarget:.72},
   hard:  {economyInterval:1.35,tacticInterval:1.25,queueDepth:5,assemble:10,minimum:6,maxGather:76,
@@ -891,7 +891,7 @@ Object.assign(AI_PROFILES.normal,{decisionEconomy:2,decisionJitter:.8,decisionTa
 Object.assign(AI_PROFILES.hard,{instantCommands:true,decisionEconomy:.05,decisionJitter:0,decisionTactics:.1});
 // End selected policy.
     const shared={sharedIntelligence:true,adaptiveFFA:true,adaptiveOffense:true,adaptiveExpansion:true,adaptiveWarfare:true};
-    Object.assign(AI_PROFILES.easy,shared,{expansionAfter:310,earlyExpansionAfter:260,workerLimit:4,industryLimit:2,defenseLimit:3,paidBuffer:1,sustainedPushMinArmy:8,sustainedPushDelay:16,sustainedPushRatio:1.5,sustainedPushBatch:4});
+    Object.assign(AI_PROFILES.easy,shared,{expansionAfter:310,earlyExpansionAfter:290,offensiveRecovery:12,workerLimit:4,industryLimit:2,defenseLimit:3,paidBuffer:1,sustainedPushMinArmy:8,sustainedPushDelay:16,sustainedPushRatio:1.5,sustainedPushBatch:4});
     Object.assign(AI_PROFILES.normal,shared,{expansionAfter:260,earlyExpansionAfter:210,workerLimit:7,industryLimit:3,defenseLimit:5,paidBuffer:2,sustainedPushMinArmy:6,sustainedPushDelay:12,sustainedPushRatio:1.35,sustainedPushBatch:3});
     return { AI_PROFILES, AI_DOCTRINE };
   }
@@ -2383,6 +2383,7 @@ class TacticalController {
     let counterPlan=modern&&!incoming&&(!concentrated||nearby.length>=needed)?counterPressureDoctrine.plan(g,t,{home,
       defenders,nearby,army:tacticalArmy,recentThreat,policy}):null;
     if(!enemy&&!counterPlan||incoming&&!pressure)return;
+    if(policy.offensiveRecovery&&s.waveIndex>0&&!incoming&&!counterPlan&&now-s.phaseSince<policy.offensiveRecovery)return;
     const coordinated=aiCoalitionSchedule(g,t,policy,home,staging);
     if(coordinated?.hold)return;
     const commonPlan=coordinated?.plan||null;
@@ -4784,7 +4785,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.4.101',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.4.102',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],

@@ -45,7 +45,7 @@ for(const [level,weight] of [['easy',.65],['normal',.85],['hard',1]]){
 // decision pacing and coordination, not production, damage, income or vision buffs.
 const AI_PRESSURE_SETTINGS={
   easy:  {economyInterval:5.2,tacticInterval:4.0,queueDepth:2,assemble:6,minimum:4,maxGather:92,
-          stagingTime:30,attackTime:195,defenders:1,reinforceBatch:4,reinforceInterval:27,pressureTarget:.45},
+          stagingTime:30,attackTime:195,defenders:1,reinforceBatch:3,reinforceInterval:32,pressureTarget:.45},
   normal:{economyInterval:3.0,tacticInterval:2.4,queueDepth:4,assemble:8,minimum:5,maxGather:88,
           stagingTime:25,attackTime:235,defenders:1,reinforceBatch:3,reinforceInterval:19,pressureTarget:.72},
   hard:  {economyInterval:1.35,tacticInterval:1.25,queueDepth:5,assemble:10,minimum:6,maxGather:76,
@@ -82,7 +82,7 @@ Object.assign(AI_PROFILES.normal,{decisionEconomy:2,decisionJitter:.8,decisionTa
 Object.assign(AI_PROFILES.hard,{instantCommands:true,decisionEconomy:.05,decisionJitter:0,decisionTactics:.1});
 // End selected policy.
     const shared={sharedIntelligence:true,adaptiveFFA:true,adaptiveOffense:true,adaptiveExpansion:true,adaptiveWarfare:true};
-    Object.assign(AI_PROFILES.easy,shared,{expansionAfter:310,earlyExpansionAfter:260,workerLimit:4,industryLimit:2,defenseLimit:3,paidBuffer:1,sustainedPushMinArmy:8,sustainedPushDelay:16,sustainedPushRatio:1.5,sustainedPushBatch:4});
+    Object.assign(AI_PROFILES.easy,shared,{expansionAfter:310,earlyExpansionAfter:290,offensiveRecovery:12,workerLimit:4,industryLimit:2,defenseLimit:3,paidBuffer:1,sustainedPushMinArmy:8,sustainedPushDelay:16,sustainedPushRatio:1.5,sustainedPushBatch:4});
     Object.assign(AI_PROFILES.normal,shared,{expansionAfter:260,earlyExpansionAfter:210,workerLimit:7,industryLimit:3,defenseLimit:5,paidBuffer:2,sustainedPushMinArmy:6,sustainedPushDelay:12,sustainedPushRatio:1.35,sustainedPushBatch:3});
     return { AI_PROFILES, AI_DOCTRINE };
   }

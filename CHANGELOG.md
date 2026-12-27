@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.102
+- Slightly reduced Easy offensive pressure; no unit stat changes.
+
+
 ## 2.4.101
 - Center faction elimination announcements.
 - Allow paid ready buildings to deploy after HQ loss within existing construction reach; preserve new construction requirements.
