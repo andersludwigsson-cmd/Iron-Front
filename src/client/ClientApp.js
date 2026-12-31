@@ -730,6 +730,7 @@ function makeDetailedCopyText(report){
   }
  }
  lines.push('','============================================================','IMPORTANT MATCH EVENTS');
+ if(report.droppedMatchEvents)lines.push('Earlier events omitted: '+report.droppedMatchEvents+' (latest 4000 retained).');
  for(const e of report.events||[]){
   const detail=Object.entries(e).filter(([key])=>!['second','kind','team'].includes(key))
      .map(([key,value])=>key+'='+(value&&typeof value==='object'?JSON.stringify(value):value)).join(', ');

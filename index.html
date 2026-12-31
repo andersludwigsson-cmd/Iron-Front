@@ -636,7 +636,7 @@ html.if-standalone #game .workarea{flex:1 1 0;min-height:0}
 </style>
 <script>
 /* Check only while in setup; never interrupt a match. */
-(()=>{const version='2.5.1';if(!/^https?:$/.test(location.protocol))return;
+(()=>{const version='2.5.2';if(!/^https?:$/.test(location.protocol))return;
 let checking=false;
 async function check(){const lobby=document.querySelector('.lobby');if(checking||document.hidden||!lobby||!lobby.getClientRects().length)return;checking=true;
 try{const url=new URL('version.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!/^\d+\.\d+\.\d+$/.test(data.version)||data.version===version)return;
@@ -647,10 +647,10 @@ window.addEventListener('pageshow',check);document.addEventListener('visibilityc
 })();
 </script>
 <script>
-(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.5.1',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
-let lastMatch=null;let captureError=null;try{lastMatch=JSON.parse(sessionStorage.getItem('if-match-layout-2.5.1')||'null')}catch{}
-function captureMatch(){try{const game=document.getElementById('game');if(!game||!game.getClientRects().length)return;const selectors=['html','body','#game','.topbar','.workarea','.battlefield','#operations','.mobile-tray-head','#buildCards','#trainCards','#buildCards .build-card'];const nodes={};for(const q of selectors){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);nodes[q]={y:r.y,height:r.height,bottom:r.bottom,display:s.display,position:s.position,cssHeight:s.height,paddingBottom:s.paddingBottom,flex:s.flex,overflow:s.overflow};}lastMatch={...measure(),nodes,requestedHeight:game.style.getPropertyValue('--match-viewport-height')};try{sessionStorage.setItem('if-match-layout-2.5.1',JSON.stringify(lastMatch))}catch{} }catch(e){captureError=String(e)}}
-function init(){setInterval(captureMatch,1000);const game=document.getElementById('game');if(game)new MutationObserver(()=>requestAnimationFrame(captureMatch)).observe(game,{attributes:true,attributeFilter:['class','style']});document.addEventListener('pointerdown',e=>{if(e.target.closest('#exitButton'))captureMatch()},true);document.getElementById('exitButton')?.addEventListener('click',captureMatch,true);const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify({...measure(),lastMatch,captureError},null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.5.1',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
+(()=>{function measure(){const l=document.getElementById('lobby');if(!l)return;const v=window.visualViewport;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);const s=getComputedStyle(probe);const safe=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft];probe.remove();const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const data={version:'2.5.2',standalone:!!navigator.standalone||matchMedia('(display-mode:standalone)').matches,screen:[screen.width,screen.height],inner:[innerWidth,innerHeight],viewport:v?{width:v.width,height:v.height,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft,scale:v.scale}:null,safe,lobby:rect(l),card:rect(l.querySelector('.lobby-card')),header:rect(l.querySelector('.iron-hero')),footer:rect(l.querySelector('.lobby-bottom'))};return data}
+let lastMatch=null;let captureError=null;try{lastMatch=JSON.parse(sessionStorage.getItem('if-match-layout-2.5.2')||'null')}catch{}
+function captureMatch(){try{const game=document.getElementById('game');if(!game||!game.getClientRects().length)return;const selectors=['html','body','#game','.topbar','.workarea','.battlefield','#operations','.mobile-tray-head','#buildCards','#trainCards','#buildCards .build-card'];const nodes={};for(const q of selectors){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);nodes[q]={y:r.y,height:r.height,bottom:r.bottom,display:s.display,position:s.position,cssHeight:s.height,paddingBottom:s.paddingBottom,flex:s.flex,overflow:s.overflow};}lastMatch={...measure(),nodes,requestedHeight:game.style.getPropertyValue('--match-viewport-height')};try{sessionStorage.setItem('if-match-layout-2.5.2',JSON.stringify(lastMatch))}catch{} }catch(e){captureError=String(e)}}
+function init(){setInterval(captureMatch,1000);const game=document.getElementById('game');if(game)new MutationObserver(()=>requestAnimationFrame(captureMatch)).observe(game,{attributes:true,attributeFilter:['class','style']});document.addEventListener('pointerdown',e=>{if(e.target.closest('#exitButton'))captureMatch()},true);document.getElementById('exitButton')?.addEventListener('click',captureMatch,true);const b=document.getElementById('viewportDiagnostic');if(!b)return;b.addEventListener('click',async()=>{const report=JSON.stringify({...measure(),lastMatch,captureError},null,2);try{await navigator.clipboard.writeText(report);b.textContent='COPIED';setTimeout(()=>b.textContent='V2.5.2',1500)}catch{window.prompt('Copy viewport diagnostics',report)}})}
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded',fitMatch);window.addEventListener('
 </div>
 <div aria-live="polite" class="lobby-error" id="lobbyError"></div>
 <div class="install-promo hidden" id="installPromo"><span>PLAY LIKE AN APP ON IPHONE</span><button aria-haspopup="dialog" id="installInfoButton" type="button">＋ ADD TO HOME SCREEN</button></div>
-<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.5.1</button></div>
+<div class="lobby-footer"><span><i class="status-dot"></i> LOCAL SKIRMISH</span><button id="viewportDiagnostic" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0">V2.5.2</button></div>
 </div>
 </div>
 
@@ -2243,7 +2243,7 @@ class TacticalController {
       }
       // Live defenders are assigned in one coordinated pass, not overwritten
       // here by a single shared target that loses the anti-armor choice.
-    }else if(!incoming&&dist(u,staging)>115){
+    }else if((!incoming||adaptive&&!s.defenseAssignments?.[u.id])&&dist(u,staging)>115){
       aiSetOrder(u,'move',aiPointOnLand(staging.x+((u.id%5)-2)*31,staging.y+((u.id%3)-1)*32));
     }
   }
@@ -2361,7 +2361,8 @@ class TacticalController {
   if(s.phase==='gather'){
     s.attackIds=[];
     const reserveCount=defenders.length;
-    const ready=reserves.filter(u=>!incoming||dist(u,incoming)>380);
+    const ready=reserves.filter(u=>(!incoming||dist(u,incoming)>380)&&
+      !s.defenseAssignments?.[u.id]&&!(u.order?.reaction&&u.order.reactUntil>now));
     for(const u of ready)if(dist(u,staging)>115&&
       !(u.order?.reaction&&u.order.reactUntil>now)){
       aiSetOrder(u,'move',aiPointOnLand(staging.x+((u.id%5)-2)*28,staging.y+((u.id%3)-1)*27));
@@ -2401,13 +2402,18 @@ class TacticalController {
     }
     if(!commonPlan&&!enough&&!pressure&&!counterPlan)return;
     if(concentrated&&!commonPlan&&!pressure&&nearby.length<minimum)return;
-    const supportingAlly=!commonPlan?g.aiState.find((other,id)=>(id>0||g.trainingAI&&g.symmetricEvaluation)&&id!==t&&
-      isAlly(g,t,id)&&['advance','assault'].includes(other.phase)&&
-      (other.attackIds||[]).length>=3):null;
-    let aim=commonPlan?.target||supportingAlly?.coalitionTarget||counterPlan||enemy;
+    const alliedObjective=other=>other.coalitionTarget||other.committedObjective;
+    const supportingAlly=!commonPlan&&!pressure?g.aiState.find((other,id)=>{
+      const aim=alliedObjective(other);
+      return (id>0||g.trainingAI&&g.symmetricEvaluation)&&id!==t&&
+        isAlly(g,t,id)&&['advance','assault'].includes(other.phase)&&
+        (other.attackIds||[]).length>=3&&aim?.team!=null&&hostile(g,t,aim.team)&&
+        !g.eliminatedTeams?.[aim.team];
+    }):null;
+    let aim=commonPlan?.target||(supportingAlly&&alliedObjective(supportingAlly))||counterPlan||enemy;
     // Late partners can depart directly from their own base rather than
     // missing the entire battle while staging stragglers trickle in.
-    let launch=(commonPlan?ready:pressure?nearby.slice(0,5):counterPlan?
+    let launch=(commonPlan?ready:pressure?nearby.slice(0,5):supportingAlly?nearby:counterPlan?
       nearby.slice(0,concentrated?Math.max(minimum,counterPlan.units):counterPlan.units):nearby)
       .sort((a,b)=>dist(a,staging)-dist(b,staging));
     if(pressure){
@@ -3765,7 +3771,15 @@ class AllianceReliefDoctrine {
   update(game,team,army,ownHome,ownUnderAttack,policy) {
     const s=game.aiState[team],now=game.elapsed,dist=this.dist;
     if(game.unitSeparationEnabled===false||game.mode!=='solo')return new Set();
+    const release=ids=>{
+      const detached=new Set(ids);
+      for(const u of army)if(detached.has(u.id)&&!(u.order?.reaction&&u.order.reactUntil>now)){
+        u.order=null;u.nav=null;
+      }
+    };
     if(ownUnderAttack) {
+      release([...(s.reliefIds||[]),...(s.counterRaidIds||[])]);
+      s.reliefMissions=[];
       // Home survival is always more important than another base. Clear both
       // remote duties so the ordinary tactical controller can recall units.
       s.reliefIds=[];s.counterRaidIds=[];s.reliefUntil=0;s.counterRaidUntil=0;
@@ -3774,8 +3788,15 @@ class AllianceReliefDoctrine {
     const seen=this.threat(game,team),living=new Map(army.map(u=>[u.id,u]));
     let rescuers=(s.reliefIds||[]).map(id=>living.get(id)).filter(Boolean);
     let raiders=now<(s.counterRaidUntil||0)?(s.counterRaidIds||[]).map(id=>living.get(id)).filter(Boolean):[];
-    if(!raiders.length)s.counterRaidIds=[];
-    if(now>(s.reliefUntil||0)&&!seen){rescuers=[];s.reliefIds=[];}
+    if(!raiders.length){release(s.counterRaidIds||[]);s.counterRaidIds=[];}
+    // Each detachment has its own deadline; another alarm or dispatch must
+    // not keep the earlier group away from the main army forever.
+    const expired=new Set((s.reliefMissions||[]).filter(m=>now>=(m.returnAt??m.expires)).flatMap(m=>m.unitIds));
+    if(now>=(s.reliefUntil||0)&&!seen)for(const u of rescuers)expired.add(u.id);
+    release(rescuers.filter(u=>expired.has(u.id)).map(u=>u.id));
+    rescuers=rescuers.filter(u=>!expired.has(u.id));
+    s.reliefIds=rescuers.map(u=>u.id);
+    s.reliefMissions=(s.reliefMissions||[]).filter(m=>now<(m.returnAt??m.expires));
     // Each dispatch is a separate mission. Arrival is counted only once per
     // (mission, unit), and a group arrival requires a real majority reaching
     // that mission's goal. A later dispatch never resets the older accounting.
@@ -3801,13 +3822,15 @@ class AllianceReliefDoctrine {
     s.reliefMissions=(s.reliefMissions||[]).filter(m=>now<=m.expires+1);
     if(seen&&army.length>=4&&now>=(s.nextReliefAllowed||0)){
       const already=new Set([...rescuers,...raiders].map(u=>u.id));
-      const committed=new Set(s.attackIds||[]);
-      const reserve=army.filter(u=>!already.has(u.id)&&!committed.has(u.id)&&
+      const committed=new Set([...(s.attackIds||[]),...(s.regroupIds||[]),...(s.guardIds||[]),s.recon?.id]);
+      const reserve=army.filter(u=>!already.has(u.id)&&!committed.has(u.id)&&!expired.has(u.id)&&
         !(u.order?.reaction&&u.order.reactUntil>now));
       // Cohesive 3-7 unit responses, but keep a minimum local garrison and
       // never cannibalize an ongoing assault. This applies to both alliances.
       const homeGuard=Math.max(2,Math.min(5,Math.ceil(army.length*.32)));
-      const available=Math.max(0,army.length-homeGuard-rescuers.length-raiders.length);
+      const missingGuard=Math.max(0,homeGuard-(s.guardIds||[]).filter(id=>living.has(id)).length);
+      const offensiveReserve=Math.min(policy.minimum||3,Math.floor(reserve.length/2));
+      const available=Math.max(0,Math.min(7-rescuers.length,reserve.length-missingGuard-offensiveReserve));
       const desired=army.length<=10?3:Math.min(7,Math.max(4,Math.ceil(army.length*.42)));
       const sendCount=Math.min(reserve.length,available,desired);
       if(sendCount>=2){
@@ -3824,7 +3847,7 @@ class AllianceReliefDoctrine {
         s.reliefGoal={x:point.x,y:point.y};s.reliefTargetTeam=seen.team;
         s.reliefMissions ||= [];
         s.reliefMissions.push({id:s.reliefMission,targetTeam:seen.team,
-          unitIds:drafted.map(u=>u.id),goal:{x:point.x,y:point.y},expires:now+95,arrived:false});
+          unitIds:drafted.map(u=>u.id),goal:{x:point.x,y:point.y},returnAt:now+75,expires:now+95,arrived:false});
         s.reliefDispatches=(s.reliefDispatches||0)+drafted.length;
         s.reliefGroupsDispatched=(s.reliefGroupsDispatched||0)+1;
         s.reliefUntil=now+75;
@@ -3836,16 +3859,17 @@ class AllianceReliefDoctrine {
     // Small strategic counterpressure is permitted even when a teammate needs
     // urgent help. Only use the observed attacker team + public spawn sector.
     // Three fighters, a home garrison and a separate rescue group must remain.
-    if(seen?.attackerTeam!=null&&army.length>=8&&!raiders.length&&
+    if(seen?.attackerTeam!=null&&army.length>=8&&rescuers.length>=2&&!raiders.length&&
       now>=(s.nextCounterRaid||0)) {
       const spawn=game.spawns[seen.attackerTeam];
       if(spawn){
         const forbidden=new Set([...rescuers,...raiders].map(u=>u.id));
-        const committed=new Set(s.attackIds||[]);
-        const reserve=army.filter(u=>!forbidden.has(u.id)&&!committed.has(u.id)&&
+        const committed=new Set([...(s.attackIds||[]),...(s.regroupIds||[]),...(s.guardIds||[]),s.recon?.id]);
+        const reserve=army.filter(u=>!forbidden.has(u.id)&&!committed.has(u.id)&&!expired.has(u.id)&&
           !(u.order?.reaction&&u.order.reactUntil>now));
         const garrison=Math.max(2,Math.min(4,Math.ceil(army.length*.28)));
-        const available=Math.max(0,army.length-garrison-rescuers.length);
+        const missingGuard=Math.max(0,garrison-(s.guardIds||[]).filter(id=>living.has(id)).length);
+        const available=Math.max(0,reserve.length-missingGuard-Math.min(policy.minimum||3,Math.floor(reserve.length/2)));
         if(available>=3&&reserve.length>=3){
           const mobile={scout:0,tank:1,rocket:2,shock:2,ranger:3,siege:4};
           reserve.sort((a,b)=>(mobile[a.type]??5)-(mobile[b.type]??5)||
@@ -4739,7 +4763,8 @@ function newMatchStats(total){return Array.from({length:total},()=>({
 function statCount(bucket,key,value=1){bucket[key]=(bucket[key]||0)+value;}
 function trackMatchEvent(g,kind,team,detail={}){
  if(!g.matchEvents)g.matchEvents=[];
- if(g.matchEvents.length>=400)return;
+ // Retain the newest events even in long matches; never silently stop logging.
+ if(g.matchEvents.length>=4000){g.matchEvents.shift();g.droppedMatchEvents=(g.droppedMatchEvents||0)+1;}
  g.matchEvents.push({second:Math.round(g.elapsed),kind,team,...detail});
 }
 const coalitionDiagnostics=new CoalitionDiagnostics({dist,hostile,canSee,UNITS,trackMatchEvent});
@@ -4785,7 +4810,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.5.1',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.5.2',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
@@ -4857,7 +4882,8 @@ function finalMatchReport(g){
        ...(ai.strategicCommandStats?{strategicCommand:ai.strategicCommandStats}:{}),
        ...(ai.investmentStats?{investment:{...ai.investmentStats,active:ai.investment||null,lastPaid:ai.lastInvestmentPaid||null}}:{}),
        ...(ai.productionLanes?{productionLanes:Object.fromEntries(Object.entries(ai.productionLanes).map(([type,stats])=>[type,Object.fromEntries(Object.entries(stats).map(([key,v])=>[key,Math.round(v)]))]))}:{})}}
-  }), matchups:g.matchups||[],timeline:g.statTimeline||[],events:g.matchEvents||[]};
+  }), matchups:g.matchups||[],timeline:g.statTimeline||[],events:g.matchEvents||[],
+  droppedMatchEvents:g.droppedMatchEvents||0};
 }
 function countTypes(entities){const types={};for(const e of entities)statCount(types,e.type);return types;}
 
@@ -6188,9 +6214,9 @@ function aiCoalitionMarchETA(from,target,units){
 function aiCoalitionEligible(g,member,now){
   const st=g.aiState[member];
   if(!st||st.phase!=='gather'||!st.staging||now<(st.homeAlertUntil||0))return [];
-  const guards=new Set(st.guardIds||[]),attack=new Set(st.attackIds||[]),regroup=new Set(st.regroupIds||[]);
-  return aiLivingArmy(g,member).filter(u=>!guards.has(u.id)&&!attack.has(u.id)&&
-    !regroup.has(u.id)&&dist(u,st.staging)<290&&
+  const assigned=new Set([...(st.guardIds||[]),...(st.attackIds||[]),...(st.regroupIds||[]),
+    ...(st.reliefIds||[]),...(st.counterRaidIds||[]),st.recon?.id]);
+  return aiLivingArmy(g,member).filter(u=>!assigned.has(u.id)&&dist(u,st.staging)<290&&
     !(u.order?.reaction&&u.order.reactUntil>now));
 }
 function aiCoalitionObjective(g,t,home,policy){
@@ -6205,7 +6231,7 @@ function aiCoalitionObjective(g,t,home,policy){
   const allies=g.players.map((_,id)=>id).filter(id=>(id>0||headless&&g.trainingAI&&g.symmetricEvaluation)&&isAlly(g,t,id)&&
     g.entities.some(e=>e.hp>0&&e.team===id&&e.kind==='building'));
   const options=g.spawns.map(([x,y],team)=>({team,x,y,id:null}))
-    .filter(o=>hostile(g,t,o.team));
+    .filter(o=>hostile(g,t,o.team)&&!g.eliminatedTeams?.[o.team]);
   if(!options.length)return null;
   const selectedByAlly=allies.map(id=>{
     const source=g.entities.find(e=>e.team===id&&e.kind==='building'&&e.hp>0&&e.type==='hq')||
@@ -6239,7 +6265,7 @@ function aiCoalitionSchedule(g,t,policy,home,staging){
   if(allies.length<2)return null;
   const store=g.coalitionOps||(g.coalitionOps=Object.create(null));
   let plan=store[alliance];
-  if(plan&&now>plan.expires){
+  if(plan&&(now>plan.expires||g.eliminatedTeams?.[plan.target.team]||!hostile(g,t,plan.target.team))){
     plan=null;delete store[alliance];
   }
   if(plan){
@@ -6288,10 +6314,7 @@ function aiCoalitionSchedule(g,t,policy,home,staging){
     if(!Object.prototype.hasOwnProperty.call(plan.launchAt,t)){
       // A late recruit joins the *existing* operation immediately instead of
       // being stuck at home until its allies return from the battle.
-      const st=g.aiState[t],guards=new Set(st.guardIds||[]),
-        regrouping=new Set(st.regroupIds||[]);
-      const joining=aiLivingArmy(g,t).filter(u=>!guards.has(u.id)&&
-        !regrouping.has(u.id)&&!(u.order?.reaction&&u.order.reactUntil>now));
+      const joining=aiCoalitionEligible(g,t,now);
       if(st.phase==='gather'&&joining.length>=aiRecovery.assaultMinimum(g,t,policy)&&
          Object.keys(plan.launched).length>0){
         const source={x:joining.reduce((n,u)=>n+u.x,0)/joining.length,
@@ -6331,7 +6354,9 @@ function aiCoalitionSchedule(g,t,policy,home,staging){
     if(waited<maxWait)return {hold:true};
     // One CPU may have been destroyed or pinned down: never deadlock the
     // surviving army indefinitely while waiting for a partner.
-    delete store[key];return null;
+    // Keep the expired deadline until the ready roster changes or a plan
+    // is formed. A rejected local assault must not restart this wait.
+    return null;
   }
   if(ready.length<allies.length&&waited<Math.min(maxWait,5))return {hold:true};
   const objective=aiCoalitionObjective(g,t,home,policy);
@@ -6892,7 +6917,7 @@ class OfflineSocket {
  receive(value){if(!this.open)return;this.onmessage?.({data:JSON.stringify(value)});}
  close(){if(!this.open)return;this.open=false;this.readyState=3;leave(this);this.onclose?.();}
 }
-const engineAPI={rooms,createGame,publicState,command,updateGame,shoot,finalMatchReport,applyBuildingRepair,repairCreditsPerHp,remainingRepairCost,updateAI,aiTactics,aiCoalitionSchedule,coalitionDiagnostics,aiCoalitionMarchETA,aiCoalitionApproach,aiCoalitionEligible,aiTargetBase,strategicTargetPlanner,aiFightingPower,aiEngagementRisk,aiReserveSize,aiGuardStations,aiProjectedAssaultRisk,aiCombatMicro,aiAssignRoles,aiTrackBattleTrade,aiFocusFire,AI_PROFILES,AI_DOCTRINE,aiObserveOpponent,aiDesiredMix,aiChooseProduction,combatEffectiveness,aiStrategicBudget,findOreDock,harvestFields,harvesterTraffic,aiRecovery,allianceRelief,makeEntity,UNITS,BUILDINGS,powerOf,powerRate,actHarvester,hasHQ,hasActive,canSee,autoDefenseTarget,onWater,findRoute,moveToward,homeTerritory,harvesterThreat,harvesterDangerScore,harvesterRouteRules,isAlly,hostile,setActiveMap,waterAt,unitTouchesWater,drySegment};
+const engineAPI={rooms,createGame,publicState,command,updateGame,shoot,finalMatchReport,trackMatchEvent,applyBuildingRepair,repairCreditsPerHp,remainingRepairCost,updateAI,aiTactics,aiCoalitionSchedule,coalitionDiagnostics,aiCoalitionMarchETA,aiCoalitionApproach,aiCoalitionEligible,aiTargetBase,strategicTargetPlanner,aiFightingPower,aiEngagementRisk,aiReserveSize,aiGuardStations,aiProjectedAssaultRisk,aiCombatMicro,aiAssignRoles,aiTrackBattleTrade,aiFocusFire,AI_PROFILES,AI_DOCTRINE,aiObserveOpponent,aiDesiredMix,aiChooseProduction,combatEffectiveness,aiStrategicBudget,findOreDock,harvestFields,harvesterTraffic,aiRecovery,allianceRelief,makeEntity,UNITS,BUILDINGS,powerOf,powerRate,actHarvester,hasHQ,hasActive,canSee,autoDefenseTarget,onWater,findRoute,moveToward,homeTerritory,harvesterThreat,harvesterDangerScore,harvesterRouteRules,isAlly,hostile,setActiveMap,waterAt,unitTouchesWater,drySegment};
 if(headless)return engineAPI;
 window.WebSocket=OfflineSocket;
 if(location.search.includes("iron_test=1")||location.protocol==="about:")window.__ironTest=engineAPI;
@@ -7910,6 +7935,7 @@ function makeDetailedCopyText(report){
   }
  }
  lines.push('','============================================================','IMPORTANT MATCH EVENTS');
+ if(report.droppedMatchEvents)lines.push('Earlier events omitted: '+report.droppedMatchEvents+' (latest 4000 retained).');
  for(const e of report.events||[]){
   const detail=Object.entries(e).filter(([key])=>!['second','kind','team'].includes(key))
      .map(([key,value])=>key+'='+(value&&typeof value==='object'?JSON.stringify(value):value)).join(', ');

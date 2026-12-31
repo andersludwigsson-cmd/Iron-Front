@@ -13,3 +13,6 @@
 
 ## Release decision
 2.5.0 approved by user after successful pre-release CI and 18 match jobs. Unfinished historical test recovery, physical-device coverage and targeted raid/performance verification are deferred to maintenance; they are not marked passed. No further general AI tuning before release.
+
+## Post-2.5.0 development
+Use coherent development packages and validate on a development branch before publishing. Avoid serial public microversions or speculative AI tuning. For 2.5.2, address confirmed tactical ownership, coalition recovery and event retention; compare fixed-seed allied and FFA matches before release. Harvester and strategic production changes remain separate until concrete defects are isolated.
