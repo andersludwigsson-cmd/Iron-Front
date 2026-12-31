@@ -233,7 +233,7 @@ class TacticalController {
       }
       // Live defenders are assigned in one coordinated pass, not overwritten
       // here by a single shared target that loses the anti-armor choice.
-    }else if(!incoming&&dist(u,staging)>115){
+    }else if((!incoming||adaptive&&!s.defenseAssignments?.[u.id])&&dist(u,staging)>115){
       aiSetOrder(u,'move',aiPointOnLand(staging.x+((u.id%5)-2)*31,staging.y+((u.id%3)-1)*32));
     }
   }
@@ -351,7 +351,8 @@ class TacticalController {
   if(s.phase==='gather'){
     s.attackIds=[];
     const reserveCount=defenders.length;
-    const ready=reserves.filter(u=>!incoming||dist(u,incoming)>380);
+    const ready=reserves.filter(u=>(!incoming||dist(u,incoming)>380)&&
+      !s.defenseAssignments?.[u.id]&&!(u.order?.reaction&&u.order.reactUntil>now));
     for(const u of ready)if(dist(u,staging)>115&&
       !(u.order?.reaction&&u.order.reactUntil>now)){
       aiSetOrder(u,'move',aiPointOnLand(staging.x+((u.id%5)-2)*28,staging.y+((u.id%3)-1)*27));
@@ -391,13 +392,18 @@ class TacticalController {
     }
     if(!commonPlan&&!enough&&!pressure&&!counterPlan)return;
     if(concentrated&&!commonPlan&&!pressure&&nearby.length<minimum)return;
-    const supportingAlly=!commonPlan?g.aiState.find((other,id)=>(id>0||g.trainingAI&&g.symmetricEvaluation)&&id!==t&&
-      isAlly(g,t,id)&&['advance','assault'].includes(other.phase)&&
-      (other.attackIds||[]).length>=3):null;
-    let aim=commonPlan?.target||supportingAlly?.coalitionTarget||counterPlan||enemy;
+    const alliedObjective=other=>other.coalitionTarget||other.committedObjective;
+    const supportingAlly=!commonPlan&&!pressure?g.aiState.find((other,id)=>{
+      const aim=alliedObjective(other);
+      return (id>0||g.trainingAI&&g.symmetricEvaluation)&&id!==t&&
+        isAlly(g,t,id)&&['advance','assault'].includes(other.phase)&&
+        (other.attackIds||[]).length>=3&&aim?.team!=null&&hostile(g,t,aim.team)&&
+        !g.eliminatedTeams?.[aim.team];
+    }):null;
+    let aim=commonPlan?.target||(supportingAlly&&alliedObjective(supportingAlly))||counterPlan||enemy;
     // Late partners can depart directly from their own base rather than
     // missing the entire battle while staging stragglers trickle in.
-    let launch=(commonPlan?ready:pressure?nearby.slice(0,5):counterPlan?
+    let launch=(commonPlan?ready:pressure?nearby.slice(0,5):supportingAlly?nearby:counterPlan?
       nearby.slice(0,concentrated?Math.max(minimum,counterPlan.units):counterPlan.units):nearby)
       .sort((a,b)=>dist(a,staging)-dist(b,staging));
     if(pressure){

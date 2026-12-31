@@ -103,3 +103,6 @@ User approved release after final review. Gameplay frozen at 2.4.103; version me
 
 ## 2.5.1 — player command consistency
 Unified desktop and mobile Select Army behavior. Excludes harvesters, MCVs and dead units; clears conflicting placement/rally/order modes. 2.5.0 CI run 25 passed. No AI changes. New CI and manual UI validation pending.
+
+## 2.5.2 — coordinated tactical recovery (development candidate)
+Confirmed silent 400-event truncation; retain latest 4000 with explicit dropped count. Bound each allied relief mission independently, release expired orders, protect guard/attack/regroup/recon assignments and preserve an offensive reserve. Coalition eligibility excludes detached rosters; late support uses the live allied committed objective, eliminated targets are rejected and a single ready partner cannot repeatedly restart the planning deadline. Unassigned distant reserves can stage during local alarms. No resource, combat-stat or difficulty-profile changes. Targeted tests added; CI and comparative matches pending. Keep main at 2.5.1 until validation.

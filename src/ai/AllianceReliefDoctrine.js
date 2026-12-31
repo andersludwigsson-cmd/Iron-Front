@@ -38,7 +38,15 @@ class AllianceReliefDoctrine {
   update(game,team,army,ownHome,ownUnderAttack,policy) {
     const s=game.aiState[team],now=game.elapsed,dist=this.dist;
     if(game.unitSeparationEnabled===false||game.mode!=='solo')return new Set();
+    const release=ids=>{
+      const detached=new Set(ids);
+      for(const u of army)if(detached.has(u.id)&&!(u.order?.reaction&&u.order.reactUntil>now)){
+        u.order=null;u.nav=null;
+      }
+    };
     if(ownUnderAttack) {
+      release([...(s.reliefIds||[]),...(s.counterRaidIds||[])]);
+      s.reliefMissions=[];
       // Home survival is always more important than another base. Clear both
       // remote duties so the ordinary tactical controller can recall units.
       s.reliefIds=[];s.counterRaidIds=[];s.reliefUntil=0;s.counterRaidUntil=0;
@@ -47,8 +55,15 @@ class AllianceReliefDoctrine {
     const seen=this.threat(game,team),living=new Map(army.map(u=>[u.id,u]));
     let rescuers=(s.reliefIds||[]).map(id=>living.get(id)).filter(Boolean);
     let raiders=now<(s.counterRaidUntil||0)?(s.counterRaidIds||[]).map(id=>living.get(id)).filter(Boolean):[];
-    if(!raiders.length)s.counterRaidIds=[];
-    if(now>(s.reliefUntil||0)&&!seen){rescuers=[];s.reliefIds=[];}
+    if(!raiders.length){release(s.counterRaidIds||[]);s.counterRaidIds=[];}
+    // Each detachment has its own deadline; another alarm or dispatch must
+    // not keep the earlier group away from the main army forever.
+    const expired=new Set((s.reliefMissions||[]).filter(m=>now>=(m.returnAt??m.expires)).flatMap(m=>m.unitIds));
+    if(now>=(s.reliefUntil||0)&&!seen)for(const u of rescuers)expired.add(u.id);
+    release(rescuers.filter(u=>expired.has(u.id)).map(u=>u.id));
+    rescuers=rescuers.filter(u=>!expired.has(u.id));
+    s.reliefIds=rescuers.map(u=>u.id);
+    s.reliefMissions=(s.reliefMissions||[]).filter(m=>now<(m.returnAt??m.expires));
     // Each dispatch is a separate mission. Arrival is counted only once per
     // (mission, unit), and a group arrival requires a real majority reaching
     // that mission's goal. A later dispatch never resets the older accounting.
@@ -74,13 +89,15 @@ class AllianceReliefDoctrine {
     s.reliefMissions=(s.reliefMissions||[]).filter(m=>now<=m.expires+1);
     if(seen&&army.length>=4&&now>=(s.nextReliefAllowed||0)){
       const already=new Set([...rescuers,...raiders].map(u=>u.id));
-      const committed=new Set(s.attackIds||[]);
-      const reserve=army.filter(u=>!already.has(u.id)&&!committed.has(u.id)&&
+      const committed=new Set([...(s.attackIds||[]),...(s.regroupIds||[]),...(s.guardIds||[]),s.recon?.id]);
+      const reserve=army.filter(u=>!already.has(u.id)&&!committed.has(u.id)&&!expired.has(u.id)&&
         !(u.order?.reaction&&u.order.reactUntil>now));
       // Cohesive 3-7 unit responses, but keep a minimum local garrison and
       // never cannibalize an ongoing assault. This applies to both alliances.
       const homeGuard=Math.max(2,Math.min(5,Math.ceil(army.length*.32)));
-      const available=Math.max(0,army.length-homeGuard-rescuers.length-raiders.length);
+      const missingGuard=Math.max(0,homeGuard-(s.guardIds||[]).filter(id=>living.has(id)).length);
+      const offensiveReserve=Math.min(policy.minimum||3,Math.floor(reserve.length/2));
+      const available=Math.max(0,Math.min(7-rescuers.length,reserve.length-missingGuard-offensiveReserve));
       const desired=army.length<=10?3:Math.min(7,Math.max(4,Math.ceil(army.length*.42)));
       const sendCount=Math.min(reserve.length,available,desired);
       if(sendCount>=2){
@@ -97,7 +114,7 @@ class AllianceReliefDoctrine {
         s.reliefGoal={x:point.x,y:point.y};s.reliefTargetTeam=seen.team;
         s.reliefMissions ||= [];
         s.reliefMissions.push({id:s.reliefMission,targetTeam:seen.team,
-          unitIds:drafted.map(u=>u.id),goal:{x:point.x,y:point.y},expires:now+95,arrived:false});
+          unitIds:drafted.map(u=>u.id),goal:{x:point.x,y:point.y},returnAt:now+75,expires:now+95,arrived:false});
         s.reliefDispatches=(s.reliefDispatches||0)+drafted.length;
         s.reliefGroupsDispatched=(s.reliefGroupsDispatched||0)+1;
         s.reliefUntil=now+75;
@@ -109,16 +126,17 @@ class AllianceReliefDoctrine {
     // Small strategic counterpressure is permitted even when a teammate needs
     // urgent help. Only use the observed attacker team + public spawn sector.
     // Three fighters, a home garrison and a separate rescue group must remain.
-    if(seen?.attackerTeam!=null&&army.length>=8&&!raiders.length&&
+    if(seen?.attackerTeam!=null&&army.length>=8&&rescuers.length>=2&&!raiders.length&&
       now>=(s.nextCounterRaid||0)) {
       const spawn=game.spawns[seen.attackerTeam];
       if(spawn){
         const forbidden=new Set([...rescuers,...raiders].map(u=>u.id));
-        const committed=new Set(s.attackIds||[]);
-        const reserve=army.filter(u=>!forbidden.has(u.id)&&!committed.has(u.id)&&
+        const committed=new Set([...(s.attackIds||[]),...(s.regroupIds||[]),...(s.guardIds||[]),s.recon?.id]);
+        const reserve=army.filter(u=>!forbidden.has(u.id)&&!committed.has(u.id)&&!expired.has(u.id)&&
           !(u.order?.reaction&&u.order.reactUntil>now));
         const garrison=Math.max(2,Math.min(4,Math.ceil(army.length*.28)));
-        const available=Math.max(0,army.length-garrison-rescuers.length);
+        const missingGuard=Math.max(0,garrison-(s.guardIds||[]).filter(id=>living.has(id)).length);
+        const available=Math.max(0,reserve.length-missingGuard-Math.min(policy.minimum||3,Math.floor(reserve.length/2)));
         if(available>=3&&reserve.length>=3){
           const mobile={scout:0,tank:1,rocket:2,shock:2,ranger:3,siege:4};
           reserve.sort((a,b)=>(mobile[a.type]??5)-(mobile[b.type]??5)||

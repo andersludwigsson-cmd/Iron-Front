@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.2 (candidate)
+- Correct allied relief ownership, mission expiry and reserve staging.
+- Fix coalition eligibility, planning wait and shared objective selection.
+- Retain late-match events and explicitly report discarded early events.
+
+
 ## 2.5.1
 - Unified army selection across desktop and mobile; excludes economic and construction units and clears conflicting command modes.
 

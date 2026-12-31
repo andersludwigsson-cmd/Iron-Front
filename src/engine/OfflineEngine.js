@@ -126,7 +126,8 @@ function newMatchStats(total){return Array.from({length:total},()=>({
 function statCount(bucket,key,value=1){bucket[key]=(bucket[key]||0)+value;}
 function trackMatchEvent(g,kind,team,detail={}){
  if(!g.matchEvents)g.matchEvents=[];
- if(g.matchEvents.length>=400)return;
+ // Retain the newest events even in long matches; never silently stop logging.
+ if(g.matchEvents.length>=4000){g.matchEvents.shift();g.droppedMatchEvents=(g.droppedMatchEvents||0)+1;}
  g.matchEvents.push({second:Math.round(g.elapsed),kind,team,...detail});
 }
 const coalitionDiagnostics=new CoalitionDiagnostics({dist,hostile,canSee,UNITS,trackMatchEvent});
@@ -172,7 +173,7 @@ function matchResult(g,t){
 }
 function finalMatchReport(g){
  recordStatsSnapshot(g,true);
- return {schemaVersion:3,gameVersion:'2.5.1',durationSeconds:Math.round(g.elapsed),
+ return {schemaVersion:3,gameVersion:'2.5.2',durationSeconds:Math.round(g.elapsed),
   mapId:g.mapId,difficulty:g.difficulty,cpuCount:g.cpuCount,mode:g.mode,
   alliances:[...g.alliances],initialCredits:1350,snapshotPeriodSeconds:30,
   startingInventory:g.startingInventory||[],
@@ -244,7 +245,8 @@ function finalMatchReport(g){
        ...(ai.strategicCommandStats?{strategicCommand:ai.strategicCommandStats}:{}),
        ...(ai.investmentStats?{investment:{...ai.investmentStats,active:ai.investment||null,lastPaid:ai.lastInvestmentPaid||null}}:{}),
        ...(ai.productionLanes?{productionLanes:Object.fromEntries(Object.entries(ai.productionLanes).map(([type,stats])=>[type,Object.fromEntries(Object.entries(stats).map(([key,v])=>[key,Math.round(v)]))]))}:{})}}
-  }), matchups:g.matchups||[],timeline:g.statTimeline||[],events:g.matchEvents||[]};
+  }), matchups:g.matchups||[],timeline:g.statTimeline||[],events:g.matchEvents||[],
+  droppedMatchEvents:g.droppedMatchEvents||0};
 }
 function countTypes(entities){const types={};for(const e of entities)statCount(types,e.type);return types;}
 
@@ -1575,9 +1577,9 @@ function aiCoalitionMarchETA(from,target,units){
 function aiCoalitionEligible(g,member,now){
   const st=g.aiState[member];
   if(!st||st.phase!=='gather'||!st.staging||now<(st.homeAlertUntil||0))return [];
-  const guards=new Set(st.guardIds||[]),attack=new Set(st.attackIds||[]),regroup=new Set(st.regroupIds||[]);
-  return aiLivingArmy(g,member).filter(u=>!guards.has(u.id)&&!attack.has(u.id)&&
-    !regroup.has(u.id)&&dist(u,st.staging)<290&&
+  const assigned=new Set([...(st.guardIds||[]),...(st.attackIds||[]),...(st.regroupIds||[]),
+    ...(st.reliefIds||[]),...(st.counterRaidIds||[]),st.recon?.id]);
+  return aiLivingArmy(g,member).filter(u=>!assigned.has(u.id)&&dist(u,st.staging)<290&&
     !(u.order?.reaction&&u.order.reactUntil>now));
 }
 function aiCoalitionObjective(g,t,home,policy){
@@ -1592,7 +1594,7 @@ function aiCoalitionObjective(g,t,home,policy){
   const allies=g.players.map((_,id)=>id).filter(id=>(id>0||headless&&g.trainingAI&&g.symmetricEvaluation)&&isAlly(g,t,id)&&
     g.entities.some(e=>e.hp>0&&e.team===id&&e.kind==='building'));
   const options=g.spawns.map(([x,y],team)=>({team,x,y,id:null}))
-    .filter(o=>hostile(g,t,o.team));
+    .filter(o=>hostile(g,t,o.team)&&!g.eliminatedTeams?.[o.team]);
   if(!options.length)return null;
   const selectedByAlly=allies.map(id=>{
     const source=g.entities.find(e=>e.team===id&&e.kind==='building'&&e.hp>0&&e.type==='hq')||
@@ -1626,7 +1628,7 @@ function aiCoalitionSchedule(g,t,policy,home,staging){
   if(allies.length<2)return null;
   const store=g.coalitionOps||(g.coalitionOps=Object.create(null));
   let plan=store[alliance];
-  if(plan&&now>plan.expires){
+  if(plan&&(now>plan.expires||g.eliminatedTeams?.[plan.target.team]||!hostile(g,t,plan.target.team))){
     plan=null;delete store[alliance];
   }
   if(plan){
@@ -1675,10 +1677,7 @@ function aiCoalitionSchedule(g,t,policy,home,staging){
     if(!Object.prototype.hasOwnProperty.call(plan.launchAt,t)){
       // A late recruit joins the *existing* operation immediately instead of
       // being stuck at home until its allies return from the battle.
-      const st=g.aiState[t],guards=new Set(st.guardIds||[]),
-        regrouping=new Set(st.regroupIds||[]);
-      const joining=aiLivingArmy(g,t).filter(u=>!guards.has(u.id)&&
-        !regrouping.has(u.id)&&!(u.order?.reaction&&u.order.reactUntil>now));
+      const joining=aiCoalitionEligible(g,t,now);
       if(st.phase==='gather'&&joining.length>=aiRecovery.assaultMinimum(g,t,policy)&&
          Object.keys(plan.launched).length>0){
         const source={x:joining.reduce((n,u)=>n+u.x,0)/joining.length,
@@ -1718,7 +1717,9 @@ function aiCoalitionSchedule(g,t,policy,home,staging){
     if(waited<maxWait)return {hold:true};
     // One CPU may have been destroyed or pinned down: never deadlock the
     // surviving army indefinitely while waiting for a partner.
-    delete store[key];return null;
+    // Keep the expired deadline until the ready roster changes or a plan
+    // is formed. A rejected local assault must not restart this wait.
+    return null;
   }
   if(ready.length<allies.length&&waited<Math.min(maxWait,5))return {hold:true};
   const objective=aiCoalitionObjective(g,t,home,policy);
@@ -2279,7 +2280,7 @@ class OfflineSocket {
  receive(value){if(!this.open)return;this.onmessage?.({data:JSON.stringify(value)});}
  close(){if(!this.open)return;this.open=false;this.readyState=3;leave(this);this.onclose?.();}
 }
-const engineAPI={rooms,createGame,publicState,command,updateGame,shoot,finalMatchReport,applyBuildingRepair,repairCreditsPerHp,remainingRepairCost,updateAI,aiTactics,aiCoalitionSchedule,coalitionDiagnostics,aiCoalitionMarchETA,aiCoalitionApproach,aiCoalitionEligible,aiTargetBase,strategicTargetPlanner,aiFightingPower,aiEngagementRisk,aiReserveSize,aiGuardStations,aiProjectedAssaultRisk,aiCombatMicro,aiAssignRoles,aiTrackBattleTrade,aiFocusFire,AI_PROFILES,AI_DOCTRINE,aiObserveOpponent,aiDesiredMix,aiChooseProduction,combatEffectiveness,aiStrategicBudget,findOreDock,harvestFields,harvesterTraffic,aiRecovery,allianceRelief,makeEntity,UNITS,BUILDINGS,powerOf,powerRate,actHarvester,hasHQ,hasActive,canSee,autoDefenseTarget,onWater,findRoute,moveToward,homeTerritory,harvesterThreat,harvesterDangerScore,harvesterRouteRules,isAlly,hostile,setActiveMap,waterAt,unitTouchesWater,drySegment};
+const engineAPI={rooms,createGame,publicState,command,updateGame,shoot,finalMatchReport,trackMatchEvent,applyBuildingRepair,repairCreditsPerHp,remainingRepairCost,updateAI,aiTactics,aiCoalitionSchedule,coalitionDiagnostics,aiCoalitionMarchETA,aiCoalitionApproach,aiCoalitionEligible,aiTargetBase,strategicTargetPlanner,aiFightingPower,aiEngagementRisk,aiReserveSize,aiGuardStations,aiProjectedAssaultRisk,aiCombatMicro,aiAssignRoles,aiTrackBattleTrade,aiFocusFire,AI_PROFILES,AI_DOCTRINE,aiObserveOpponent,aiDesiredMix,aiChooseProduction,combatEffectiveness,aiStrategicBudget,findOreDock,harvestFields,harvesterTraffic,aiRecovery,allianceRelief,makeEntity,UNITS,BUILDINGS,powerOf,powerRate,actHarvester,hasHQ,hasActive,canSee,autoDefenseTarget,onWater,findRoute,moveToward,homeTerritory,harvesterThreat,harvesterDangerScore,harvesterRouteRules,isAlly,hostile,setActiveMap,waterAt,unitTouchesWater,drySegment};
 if(headless)return engineAPI;
 window.WebSocket=OfflineSocket;
 if(location.search.includes("iron_test=1")||location.protocol==="about:")window.__ironTest=engineAPI;
