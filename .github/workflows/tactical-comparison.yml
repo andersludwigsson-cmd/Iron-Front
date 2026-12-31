@@ -1,0 +1,38 @@
+name: Tactical comparison
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/ai/**'
+      - 'src/engine/OfflineEngine.js'
+      - 'tools/compare-tactical.js'
+      - '.github/workflows/tactical-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [allied, ffa]
+        seed: [42, 137]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node candidate/tools/compare-tactical.js baseline candidate ${{ matrix.scenario }} ${{ matrix.seed }} > comparison.json
+      - run: cat comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison-${{ matrix.scenario }}-${{ matrix.seed }}
+          path: comparison.json
